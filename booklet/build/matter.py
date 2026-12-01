@@ -6,8 +6,8 @@ TITLE = "Economics<br>of Software<br><span class='r'>Architecture</span>"
 
 def front(edition, draft):
     note = (
-        "<p>Draft build of November 30, 2026. Essay 1 carries second-edition text. "
-        "Essays 2 to 7 still carry first-edition text and are under revision.</p>"
+        "<p>Draft build of November 30, 2026. All seven essays carry second-edition draft text. "
+        "Essays 2 to 7 await the author's rewrite.</p>"
         if draft else ""
     )
     return f"""
