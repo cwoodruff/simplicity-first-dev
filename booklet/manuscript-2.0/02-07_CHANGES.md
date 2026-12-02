@@ -49,9 +49,19 @@ Every essay also gets an "In the book" line, a "Passing This to Your VP?" block,
 ## For you to check
 
 - [Certain] The book's Chapter 7 says the 15% trajectory ends near two-thirds and that 25% growth reaches 95% in nine years. The arithmetic gives 70% and eight years. Erratum candidate.
-- [Certain] Chapter 4 says FinOps cuts costs 25% to 30%. Chapter 6 says 25% to 40% and names AWS's Cloud Value Benchmark. The booklet uses 25% to 30% in Essays 1 and 5. Pick one.
+- [Certain] Chapter 4 says FinOps cuts costs 25% to 30%. Chapter 6 says 25% to 40% and names AWS's Cloud Value Benchmark. Decided November 30: the booklet keeps 25% to 30% in Essays 1 and 5, matching Chapter 4. Chapter 6 of the book says 25% to 40%, so the two chapters disagree and one is an erratum candidate. The 25% to 30% figure has no named source in the booklet.
 - [Guessing] Essay 2: the Segment dollar estimates, "around 80 employees," "10 to 12 engineers," and the claim about what 37signals does with its savings have no source in the project.
 - [Guessing] Essay 2: Reinertsen's 50-to-1, DORA's 100x, and the 15 to 25 minute context switch are unverified by me.
 - [Guessing] Essay 4: the 30% of CIOs, 70% of technology leaders, 78% morale, and "two to three times more bugs" figures have no source in the essay. Chapter 7 keeps the bugs line, also without one.
 - [Likely] A few negate-then-assert pairs survive that the pattern check can't see. I read each essay once and fixed the ones I found.
 - Figures are placed only in Essay 1. The other chapters' figures are in the files you sent and can be added the same way.
+
+## Draft 2 of the PDF, November 30
+
+- Eleven book figures placed in Essays 2 to 6, marked in the essay files with `<!-- FIGURE: book Figure X.Y -->` lines. Keep those lines when you rewrite, or the figures drop out of the build.
+- Left out on purpose: book Figure 7.3, which still shows the old 67% endpoint, and Figure 19.4, which shows six record fields where Essay 3 proposes three. Nothing in Chapter 19 matched Essay 7 closely enough.
+- New front matter: a second-edition foreword in Woody's voice for him to rewrite, the twenty-minute version, and reading paths by role.
+- New bridge page between Essays 3 and 4: Level and Rate.
+- New Part Three: five worksheets. The Architecture Tax, Decision Record Cost Fields, Debt Interest, Kill Criteria, Review Board Checklist.
+- Not in this draft: Essay 8 and the notes and sources section.
+- Audit on all new prose: 0 hits.

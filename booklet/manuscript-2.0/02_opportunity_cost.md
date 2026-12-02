@@ -28,6 +28,8 @@ In software, the resource being allocated is engineering time. An engineer maint
 
 Architectural opportunity cost operates across three dimensions, each more damaging than the last.
 
+<!-- FIGURE: book Figure 4.5, the three dimensions of opportunity cost -->
+
 ### Feature Velocity: What You Did Not Ship
 
 The most obvious dimension. Every hour an engineer spends on architecture maintenance is an hour not spent on features that users want and that generate revenue. This is directly measurable: take the engineering hours consumed by architecture overhead, multiply by the team's average feature delivery rate, and you get the features that could have shipped.

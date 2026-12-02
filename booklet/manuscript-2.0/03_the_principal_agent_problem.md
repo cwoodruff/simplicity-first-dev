@@ -16,6 +16,8 @@ This is a story about rational behavior in a system with misaligned incentives, 
 
 Economics has a name for this pattern. When one party (the agent) makes decisions on behalf of another party (the principal), and their interests diverge, you get the principal-agent problem. In software, architects are agents. Organizations are principals. And the incentive gap between them explains more about why systems are over-engineered than any technical argument ever could.
 
+<!-- FIGURE: book Figure 5.1, the architect decides and the organization pays -->
+
 **The architect who builds a complex system and leaves has made a rational economic decision. The irrationality is in the system that rewarded them for it.**
 
 Essay 1 in this series quantified the architecture tax: infrastructure premiums, operational overhead, coordination costs, cognitive load. Essay 2 measured the opportunity cost: the features not shipped, the learning not gained, the competitive positions not taken. Both essays ended with the same question: if these costs are so large, why do smart architects keep creating them?
@@ -37,6 +39,8 @@ Technical decisions create monopolies of knowledge. When an architect proposes e
 ### Time Horizon Mismatch
 
 Architects design systems they will not maintain. In one survey of software developers, 69% had been in their current job for under two years. The person making a ten-year architectural decision will likely be gone within twenty-four months. The organization bears the maintenance cost for the system's entire lifespan. The architect bears none of it. This is moral hazard in its purest form: the agent takes risks because the principal bears the consequences.
+
+<!-- FIGURE: book Figure 5.2, the tenure and system lifespan mismatch -->
 
 ### Unobservable Quality
 

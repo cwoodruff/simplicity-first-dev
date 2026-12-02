@@ -16,6 +16,8 @@ In 1968, ecologist Garrett Hardin published "The Tragedy of the Commons" in Scie
 
 Cloud infrastructure in most organizations operates as a commons. The platform budget is the shared pasture. Each team is a herder. Over-provisioning is the extra sheep. The benefit of over-provisioning (performance headroom, reduced risk of your service failing, faster scaling if traffic spikes) accrues to the individual team. The cost (a larger cloud bill) is absorbed by the organization. Every team's incentive is to over-provision. And because the cost is invisible at the team level, there is no natural feedback mechanism to counteract it.
 
+<!-- FIGURE: book Figure 6.1, pasture and cloud side by side -->
+
 **The cloud was supposed to make infrastructure cheaper. It made infrastructure invisible. And invisible turns out to be more expensive than cheap.**
 
 Essay 1 in this series quantified the architecture tax. Essay 2 measured the opportunity cost. Essay 3 identified the principal-agent dynamics. Essay 4 showed how technical debt compounds. This essay shifts from the individual to the collective: why do teams collectively over-consume shared resources even when every team believes it is behaving responsibly? The answer is commons economics. And the $44.5 billion in cloud waste that Harness projected for 2025 is the aggregate evidence.
@@ -37,6 +39,8 @@ The data confirms the behavior. By industry rightsizing benchmarks, thirty-five 
 ### The Elastic Pasture Problem
 
 Unlike Hardin's original commons, which was fixed in size, the cloud commons is elastic. When spending increases, the pasture never runs out, and the only signal is a bigger bill. This removes the natural crisis point that forces collective action in physical commons. The grass never disappears. The invoice just grows. The cloud equivalent of "the pasture is barren" is "the CFO is frustrated," which is a weaker signal that arrives later and lands on the wrong people. By the time leadership notices the bill, the provisioning decisions that caused it are months old and buried in thousands of Terraform files and Kubernetes manifests.
+
+<!-- FIGURE: book Figure 6.4, physical commons crash, cloud commons keeps growing -->
 
 **Telling teams to "be more careful with cloud spend" is the equivalent of asking herders to voluntarily reduce their flocks. It fails for the same reason: the incentive structure rewards the opposite behavior.**
 
@@ -74,6 +78,8 @@ Chargeback is only effective at the granularity where decisions are made. If cha
 
 The most fundamental limitation: chargeback can only reduce costs within the architecture's constraints. If the architecture requires 47 microservices with individual databases, API gateways, and service mesh overhead, the minimum cost is the minimum cost of running 47 microservices. No amount of right-sizing, reserved instances, or spot orchestration will bring a microservices bill down to a monolith bill. The architecture is the cost floor. Chargeback operates above the floor. Architecture economics operates on the floor itself.
 
+<!-- FIGURE: book Figure 6.5, FinOps works above the floor architecture sets -->
+
 The 37signals case study is the proof. They skipped right-sizing and left the cloud. Annual infrastructure spend fell from about $3.2 million in 2022 to roughly $1.3 million by 2024 because the architecture changed. Cost management had nothing to do with it. An Azure consolidation case in *Software Architecture Made Simple* tells the same story at a smaller scale: folding seven services into three took the monthly cost from a range of $2,800 to $5,200 down to $350 to $600. The savings came from architectural simplification.
 
 **Chargeback can only reduce costs within the architecture's constraints. The architecture is the cost floor. FinOps operates above the floor. Architecture economics operates on the floor itself.**
@@ -97,6 +103,8 @@ Ostrom identified eight principles for successful commons management. The most r
 The most direct mechanism: give each team a cloud budget that they own and that comes out of their allocation. This goes past showback (seeing costs) and past chargeback (accounting costs to their department after the fact). It is a fixed allocation that the team controls and that constrains their architectural choices in real time. When the team runs a Terraform plan, the estimated cost is visible before deployment. When the team exceeds their budget, the overage reduces their capacity for other spending.
 
 The architectural constraint is the critical addition. The budget should be set with reference to the simplest viable architecture for the team's service. If a modular monolith on a managed app service can deliver the required functionality for $500 per month, the team's budget should reflect that baseline, whatever the twelve-service Kubernetes deployment the team currently runs happens to cost. The budget becomes a forcing function for architectural simplification. The team can still choose the complex architecture, but they bear the cost difference themselves.
+
+<!-- FIGURE: book Figure 6.6, governed commons returns cost to the team -->
 
 ### Cost Per Feature as the Unit Economic Metric
 

@@ -24,7 +24,7 @@ Not yet checked by a person: paragraph joins across page breaks, and compounds t
 It writes `build/out/Economics_of_Software_Architecture_Digital.pdf`. For each essay it uses the file in `manuscript-2.0/` when one exists and the 1.0 file in `manuscript/` when it does not, and it prints which one it used.
 
 - One pass through WeasyPrint. The running header, footer, and page numbers come from CSS `@page` margin boxes in `build/book.css`. The June build needed three Chromium passes merged with pypdf, and none of that is needed now.
-- `build/matter.py` holds the cover, title pages, contents, foreword, part dividers, and back matter.
+- `build/matter.py` holds the cover, title pages, contents, both forewords, the twenty-minute version, reading paths, the bridge before Essay 4, part dividers, the toolkit worksheets, and back matter. The June 2026 foreword lives in `build/foreword_2026_06.html`.
 - A line such as `<!-- FIGURE: book Figure 4.2 ... -->` in an essay places a book figure. The image and caption are registered in `FIGURES` in `build.py`, and the image lives in `build/figures/`.
 - Fonts: Bebas Neue and JetBrains Mono are in `build/fonts/`. Source Sans 3 must be installed on the machine.
 

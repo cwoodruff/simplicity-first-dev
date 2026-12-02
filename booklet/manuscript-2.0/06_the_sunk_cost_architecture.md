@@ -52,6 +52,8 @@ Once an architectural direction has organizational backing (budget approval, tea
 
 The cruelest aspect of architectural sunk cost is the two-system penalty. When an organization is mid-migration, it maintains both the old system and the new system. The architecture tax from Essay 1 doubles. The opportunity cost from Essay 2 intensifies because engineers are maintaining two codebases instead of building features on one. The technical debt from Essay 4 compounds on both systems. The cloud spend from Essay 5 covers infrastructure for both. The partially migrated state is the most expensive state an organization can occupy. And the sunk cost fallacy is the mechanism that keeps them there.
 
+<!-- FIGURE: book Figure 7.4, the two-system penalty -->
+
 A coordination trap sits on top of this one. Picture a system with forty-seven microservices where every team knows the architecture is too complex, and no single team can simplify its piece without breaking contracts with the other forty-six. The coordination lock (no team can move unilaterally) and the investment lock (the organization's sunk cost makes abandonment intolerable) reinforce each other, creating a trap that is stronger than either mechanism alone.
 
 Fred Brooks observed that the second system is always over-engineered: the team builds in every lesson from the first system plus every feature they wished they had. In the two-system penalty, the organization pays the operational cost of the over-engineered second system while still paying the full maintenance cost of the first. The migration that was supposed to reduce costs has increased them. The base rate for a large architectural migration finishing as planned is low, and the sunk cost fallacy is what keeps the challenged projects alive long past their expiration date.
@@ -95,6 +97,8 @@ Staw's escalation research confirms that the people who made the original decisi
 ### The Retrospective Future Test
 
 A decision-making technique for counteracting sunk cost bias in real time: imagine you are a new CTO who arrived at the company yesterday. You have no history with any architectural decision. You see the current system, the current costs, and the current velocity. Would you approve starting the migration that is currently in progress? Would you continue funding the rewrite? Would you maintain the current architecture? If the answer is no, the only thing keeping the project alive is the sunk cost. This reframe removes the emotional attachment by removing the decision-maker's identity from the decision.
+
+<!-- FIGURE: book Figure 7.5, the only question -->
 
 ### Sunset Clauses for Architectural Initiatives
 

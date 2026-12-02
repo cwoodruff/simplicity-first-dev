@@ -26,6 +26,8 @@ Essay 1 in this series quantified the architecture tax. Essay 2 measured the opp
 
 If technical debt is debt, then it has the same components as financial debt. Every organization already understands these components. The problem is that nobody has mapped them to software.
 
+<!-- FIGURE: book Figure 7.1, the four parts of debt -->
+
 ### Principal: The Original Shortcut
 
 In financial debt, principal is the amount borrowed. In technical debt, principal is the gap between what was built and what should have been built. The shortcut taken. The test not written. The refactoring deferred. The dependency not updated. The migration started and never finished.
@@ -65,6 +67,8 @@ Financial debt compounds because interest accrues on interest. Technical debt co
 ### The Workaround Cascade
 
 When a developer encounters debt, they have two choices: pay it down (refactor) or work around it (add another shortcut). Under time pressure, which is constant, they work around it. That workaround becomes new debt. The next developer encounters both the original debt and the workaround, and adds a third layer. Each layer increases the cognitive load required to understand the system, which increases the probability of the next shortcut.
+
+<!-- FIGURE: book Figure 7.2, the workaround cascade -->
 
 This is compounding. The interest is the time lost to the original debt plus the time lost to every workaround built on top of it. A codebase with one layer of debt is manageable. A codebase with five layers of stacked workarounds is a system that nobody fully understands and everyone is afraid to change.
 

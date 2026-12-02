@@ -27,7 +27,7 @@ OUT = HERE / "out"
 
 EDITION = "Second edition"
 DRAFT = "--final" not in sys.argv
-DRAFT_LABEL = "DRAFT 2.0  ·  NOT FOR DISTRIBUTION"
+DRAFT_LABEL = "DRAFT 2.0 (2)  ·  NOT FOR DISTRIBUTION"
 
 ESSAYS = [
     (1, "01_the_architecture_tax"),
@@ -49,6 +49,17 @@ FIGURES = {
     "4.2": ("fig-4-2.png", "Four of the five categories sit below the line. The dashboard shows the fifth."),
     "4.3": ("fig-4-3.png", "FinOps trims the bill. Architecture wrote it."),
     "4.6": ("fig-4-6.png", "The same decision, asked in the language that triggers a budget review."),
+    "4.5": ("fig-4-5.png", "Each dimension cuts deeper than the last, and none of them sends an invoice."),
+    "5.1": ("fig-5-1.png", "The architect makes the call. The organization carries what it costs."),
+    "5.2": ("fig-5-2.png", "The person who makes the ten-year call is gone inside two."),
+    "7.1": ("fig-7-1.png", "The four parts of debt. Every loan has a principal, an interest rate, a minimum payment, and a default threshold."),
+    "7.2": ("fig-7-2.png", "The workaround cascade. Each workaround is built on the one beneath it, so the stack compounds."),
+    "6.1": ("fig-6-1.png", "The oldest problem in economics, wearing a cloud bill."),
+    "6.4": ("fig-6-4.png", "A physical commons fails loudly. The cloud commons just bills more."),
+    "6.5": ("fig-6-5.png", "FinOps trims cost down to the floor. The architecture is the floor."),
+    "6.6": ("fig-6-6.png", "Governed, the cost returns to the team that made the decision."),
+    "7.4": ("fig-7-4.png", "The two-system penalty. Mid-migration, the organization pays for both systems at once."),
+    "7.5": ("fig-7-5.png", "The only question. Judge an in-flight investment on future benefit against future cost."),
 }
 
 
@@ -116,17 +127,22 @@ def essay_html(num, slug):
 
 
 def main():
-    from matter import front, part_divider, back, toc
+    from matter import front, part_divider, back, toc, forewords, before_you_start, bridge, toolkit
 
     built = [essay_html(n, s) for n, s in ESSAYS]
     entries = [(n, t, s) for (n, _), (t, s, _, _) in zip(ESSAYS, built)]
-    parts = [front(EDITION, DRAFT), toc(entries)]
+    parts = [front(EDITION, DRAFT), toc(entries), forewords(), before_you_start()]
     parts.append(part_divider("Part One", "The Economics<br>of Software<br><span class='r'>Architecture</span>",
                               "Six essays. One argument. Architectural decisions are capital allocation decisions dressed in technical language. Until the profession treats them that way, the bill keeps growing and nobody feels responsible."))
-    parts += [h for _, _, h, _ in built[:6]]
+    parts += [h for _, _, h, _ in built[:3]]
+    parts.append(bridge())
+    parts += [h for _, _, h, _ in built[3:6]]
     parts.append(part_divider("Part Two", "The Governance<br><span class='r'>Trap</span>",
                               "Architecture Review Boards were built to prevent the very complexity they now manufacture. The seventh essay extends the series argument from economics into governance, where the same misaligned incentives operate one layer up."))
     parts.append(built[6][2])
+    parts.append(part_divider("Part Three", "The<br><span class='r'>Toolkit</span>",
+                              "Five one-page worksheets drawn from the essays. Print them, fill them in, and bring them to the next design review."))
+    parts.append(toolkit())
     parts.append(back())
     label = DRAFT_LABEL if DRAFT else ""
     flag = f'<style>@page {{ @bottom-center {{ content: "{label}"; }} }}</style>'
