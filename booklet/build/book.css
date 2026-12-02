@@ -1,0 +1,145 @@
+/* Economics of Software Architecture: Digital edition (dark, 8.5 x 11 in) */
+@font-face { font-family: "Bebas Neue"; src: url("fonts/BebasNeue-Regular.ttf"); }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono.ttf"); }
+
+:root { --bg: #0D0D0D; --ink: #F3F0E8; --dim: #9A978F; --red: #E31B23; --panel: #17171A; --rule: #2A2A2E; }
+
+@page {
+  size: 8.5in 11in;
+  margin: 1.3in 0.85in 1.25in 0.85in;
+  background: var(--bg);
+  @top-left   { content: "\25C6"; color: var(--red); font: 7pt "JetBrains Mono"; vertical-align: bottom; padding-bottom: 0.42in; }
+  @top-center { content: "ECONOMICS OF SOFTWARE ARCHITECTURE"; color: var(--dim); font: 6.5pt "JetBrains Mono"; letter-spacing: 0.22em; vertical-align: bottom; padding-bottom: 0.42in; }
+  @top-right  { content: "\25C6"; color: var(--red); font: 7pt "JetBrains Mono"; vertical-align: bottom; padding-bottom: 0.42in; }
+  @bottom-left  { width: 36%; white-space: nowrap; content: "Chris Woodruff  \00B7  simplicity-first.dev"; color: var(--dim); font: 6.5pt "JetBrains Mono"; letter-spacing: 0.08em; vertical-align: top; padding-top: 0.45in; }
+  @bottom-center { width: 28%; white-space: nowrap; content: ""; color: var(--dim); font: 6.5pt "JetBrains Mono"; letter-spacing: 0.22em; vertical-align: top; padding-top: 0.45in; }
+  @bottom-right { width: 36%; content: counter(page); color: var(--red); font: 7pt "JetBrains Mono"; vertical-align: top; padding-top: 0.45in; }
+}
+@page blind { margin: 0; @top-left { content: none } @top-center { content: none } @top-right { content: none } @bottom-left { content: none } @bottom-center { width: 28%; white-space: nowrap; content: none } @bottom-right { width: 36%; content: none } }
+
+html { font-family: "Source Sans 3", sans-serif; font-size: 11.5pt; line-height: 1.62; color: var(--ink); }
+body { margin: 0; }
+p { margin: 0 0 0.19in 0; orphans: 2; widows: 2; }
+em { font-style: italic; }
+strong { font-weight: 700; color: #fff; }
+a { color: var(--red); text-decoration: none; }
+
+/* blind pages */
+.blind { page: blind; width: 8.5in; height: 11in; box-sizing: border-box; position: relative; break-after: page; overflow: hidden; }
+.grid { background-image: linear-gradient(#1b1010 1px, transparent 1px), linear-gradient(90deg, #1b1010 1px, transparent 1px); background-size: 0.5in 0.5in; }
+.cover { padding: 0.85in; border-top: 0.07in solid var(--red); }
+.kicker { font: 7pt "JetBrains Mono"; letter-spacing: 0.32em; color: var(--red); text-transform: uppercase; }
+.kicker.dim { color: var(--dim); }
+.display { font-family: "Bebas Neue"; text-transform: uppercase; line-height: 0.95; color: var(--ink); margin: 0; font-weight: 400; }
+.display .r { color: var(--red); }
+.cover .display { font-size: 100pt; margin-top: 0.25in; }
+.cover .series { margin-bottom: 1.35in; }
+.cover .tag { font: 28pt "Bebas Neue"; border-left: 3px solid var(--red); padding: 0.14in 0 0.1in 0.22in; margin-top: 0.55in; letter-spacing: 0.03em; }
+.cover .foot { position: absolute; left: 0.85in; right: 0.85in; top: 9.95in; font: 8pt "JetBrains Mono"; letter-spacing: 0.14em; display: flex; justify-content: space-between; color: var(--ink); }
+.cover .foot span + span { color: var(--dim); }
+.half { text-align: center; padding-top: 3.6in; }
+.half .dia { color: var(--red); font-size: 16pt; margin-bottom: 0.3in; }
+.half .display { font-size: 56pt; }
+.titlepage { padding: 2.0in 0.85in 0; }
+.titlepage .display { font-size: 80pt; margin-top: 0.3in; }
+.titlepage .sub { font-style: italic; font-weight: 300; font-size: 13pt; max-width: 5.6in; margin-top: 0.35in; }
+.rule { width: 1in; height: 2px; background: var(--red); margin: 0.4in 0 0.5in; }
+.titlepage .who { font-weight: 700; font-size: 13pt; }
+.mono { font: 8pt "JetBrains Mono"; letter-spacing: 0.14em; color: var(--dim); }
+.copyright { padding: 6.6in 0.85in 0; font-size: 8pt; line-height: 1.6; }
+.copyright p { max-width: 5.2in; margin-bottom: 0.14in; }
+.copyright .small { color: var(--dim); font-size: 7pt; }
+.colophon { text-align: center; padding-top: 4.0in; border-top: 0.07in solid var(--red); }
+.colophon .dia { color: var(--red); font-size: 30pt; margin-bottom: 0.5in; }
+.colophon .mono { line-height: 2.2; letter-spacing: 0.3em; }
+.colophon .tag { font: 30pt "Bebas Neue"; color: var(--red); margin-top: 0.6in; }
+
+/* contents */
+.toc { break-before: page; }
+h1.sect { font: 400 38pt/1.0 "Bebas Neue"; text-transform: uppercase; margin: 0.08in 0 0; color: var(--ink); }
+h1.sect .r { color: var(--red); }
+.toc .part { display: flex; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 0.1in; margin: 0.38in 0 0.2in; }
+.toc .part .kicker { width: 1.25in; flex: none; }
+.toc .part .name { font: 17pt "Bebas Neue"; text-transform: uppercase; }
+.toc .entry { display: flex; align-items: flex-start; margin-bottom: 0.2in; }
+.toc .entry .num { width: 1.25in; flex: none; font: 700 18pt "JetBrains Mono"; color: var(--red); line-height: 1.1; }
+.toc .entry .t { font-weight: 700; font-size: 11pt; line-height: 1.3; }
+.toc .entry .s { font-style: italic; font-size: 8.5pt; color: #C9C6BE; line-height: 1.35; }
+.thin { width: 1in; height: 1px; background: #55534E; margin: 0.3in 0 0.45in; }
+.sign { font-weight: 700; margin-top: 0.4in; }
+.foreword, .about { break-before: page; }
+
+/* part dividers */
+.divider { break-before: page; break-after: page; padding-top: 1.55in; margin: -0.2in -0.85in 0; padding-left: 0.95in; padding-right: 0.85in; height: 7.5in; }
+.divider .display { font-size: 78pt; margin-top: 0.3in; }
+.divider .blurb { font-style: italic; font-weight: 300; font-size: 13pt; max-width: 5.3in; margin-top: 0.75in; line-height: 1.5; }
+
+/* essays */
+.essay { break-before: page; }
+.essay h1 { font: 400 64pt/0.98 "Bebas Neue"; text-transform: uppercase; margin: 0.12in 0 0.2in; color: var(--ink); }
+.essay .subtitle { font-style: italic; font-weight: 300; font-size: 14pt; margin: 0; }
+.essay .inbook { font: 7pt "JetBrains Mono"; letter-spacing: 0.1em; color: var(--dim); margin: 0.22in 0 0; text-transform: uppercase; }
+.essay .rule { margin: 0.38in 0 0.55in; }
+h2 { font: 400 30pt/1.12 "Bebas Neue"; text-transform: uppercase; color: var(--ink); margin: 0 0 0.24in; break-after: avoid; }
+h3 { font: 400 20pt/1.2 "Bebas Neue"; text-transform: uppercase; color: var(--ink); margin: 0.42in 0 0.16in; break-after: avoid; }
+.orn { text-align: center; color: var(--red); font-size: 13pt; margin: 0.45in 0 0.55in; break-after: avoid; }
+p.callout { font-style: italic; font-weight: 600; color: #fff; }
+p.callout strong { font-weight: 600; }
+blockquote { margin: 0.1in 0 0.3in; padding: 0.22in 0.3in 0.06in; border-left: 3px solid var(--red); background: var(--panel); font-style: italic; break-inside: avoid; }
+figure { margin: 0.32in 0 0.4in; break-inside: avoid; }
+figure img { display: block; width: 100%; background: #fff; border-radius: 2px; }
+figcaption { font-size: 9pt; color: #C9C6BE; margin-top: 0.12in; line-height: 1.45; }
+figcaption b { font: 7pt "JetBrains Mono"; letter-spacing: 0.14em; color: var(--red); text-transform: uppercase; font-weight: 400; margin-right: 0.1in; }
+figcaption .credit { display: block; color: var(--dim); font-size: 7.5pt; font-style: italic; }
+
+/* back matter */
+.connect { border-top: 1px solid var(--rule); margin-top: 0.45in; padding-top: 0.3in; }
+.connect .cols { column-count: 2; font: 8pt/2.0 "JetBrains Mono"; letter-spacing: 0.08em; margin-top: 0.15in; }
+.filters { display: flex; gap: 0.12in; margin: 0.25in 0 0.5in; }
+.filters > div { flex: 1; background: var(--panel); border-left: 3px solid var(--red); padding: 0.16in 0.16in 0.12in; font-size: 8.5pt; line-height: 1.45; }
+.filters .n { font: 7pt "JetBrains Mono"; color: var(--red); letter-spacing: 0.14em; }
+.filters .h { font: 15pt/1.2 "Bebas Neue"; text-transform: uppercase; margin: 0.06in 0; }
+.step { display: flex; margin-bottom: 0.2in; break-inside: avoid; }
+.step .d { color: var(--red); width: 0.3in; flex: none; }
+.step .mono { display: block; color: var(--ink); letter-spacing: 0.04em; }
+
+/* second edition: twenty-minute version, reading paths, bridge */
+.r { color: var(--red); }
+.tmv { display: flex; break-inside: avoid; border-top: 1px solid var(--rule); padding-top: 0.14in; margin-bottom: 0.12in; }
+.tmv .num { width: 0.6in; flex: none; font: 700 15pt "JetBrains Mono"; color: var(--red); line-height: 1.2; }
+.tmv .t { font: 15pt/1.2 "Bebas Neue"; text-transform: uppercase; margin-bottom: 0.05in; }
+.tmv p { font-size: 9.5pt; line-height: 1.5; margin: 0 0 0.06in; }
+.tmv .big .fig { font: 700 10pt "JetBrains Mono"; color: var(--red); margin-right: 0.04in; }
+.tmv .q { font-style: italic; color: #fff; }
+.tmv .q .kicker { font-style: normal; margin-right: 0.08in; }
+.path { border-left: 3px solid var(--red); background: var(--panel); padding: 0.14in 0.2in 0.08in; margin-bottom: 0.16in; break-inside: avoid; }
+.path .who { font: 17pt/1.15 "Bebas Neue"; text-transform: uppercase; }
+.path .read { font-weight: 700; color: var(--red); font-size: 10.5pt; margin: 0.02in 0 0.06in; }
+.path p { font-size: 10pt; margin-bottom: 0.06in; }
+.path .mono { color: var(--dim); }
+.bridge { break-before: page; break-after: page; padding-top: 1.1in; }
+.bridge p { font-size: 12.5pt; line-height: 1.6; max-width: 5.8in; }
+.bridge .mono { font-size: 8pt; margin-top: 0.3in; }
+
+/* toolkit worksheets */
+.tool { break-before: page; }
+.tool h1.sect { font-size: 34pt; margin-bottom: 0.12in; }
+.tool .lede { font-style: italic; color: #C9C6BE; margin-bottom: 0.25in; }
+.tool h3 { margin-top: 0.25in; font-size: 16pt; }
+table.ws { width: 100%; border-collapse: collapse; margin: 0.08in 0 0.25in; font-size: 9.5pt; }
+table.ws th, table.ws td { border: 1px solid #3A3A3F; padding: 0.09in 0.1in; vertical-align: top; text-align: left; }
+table.ws th { font-weight: 600; color: #fff; width: 38%; }
+table.ws th.h { font: 7pt "JetBrains Mono"; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); background: var(--panel); font-weight: 400; }
+table.ws th.n { width: 14%; }
+table.ws td { height: 0.32in; }
+table.ws td.how { color: #C9C6BE; font-size: 8.5pt; }
+table.ws tr.total th, table.ws tr.total td { border-top: 2px solid var(--red); }
+table.ws.tall td { height: 0.48in; width: 62%; }
+table.ws.proj th, table.ws.proj td { width: auto; text-align: center; }
+table.ws.proj td { height: 0.4in; }
+.blank { display: inline-block; width: 1.6in; border-bottom: 1px solid #77756F; height: 0.9em; vertical-align: baseline; }
+.blank.s { width: 0.55in; }
+.check { display: flex; align-items: flex-start; margin: 0 0 0.13in; font-size: 10.5pt; break-inside: avoid; }
+.check .box { flex: none; width: 0.15in; height: 0.15in; border: 1.5px solid var(--red); margin: 0.04in 0.14in 0 0; }
+.tool .note { font-size: 9pt; color: #C9C6BE; border-left: 2px solid var(--red); padding-left: 0.14in; margin-top: 0.2in; }
+.tool .sig { margin-top: 0.35in; }
