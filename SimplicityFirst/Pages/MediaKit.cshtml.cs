@@ -25,7 +25,7 @@ public record Talk(
     IReadOnlyList<string> FullDescription,
     IReadOnlyList<string> Takeaways);
 public record Offer(string Name, string Summary);
-public record Credential(string Title, string Detail);
+public record Credential(string Title, string Detail, string? Url = null);
 public record Isbn(string Format, string Number);
 
 public class MediaKitModel : PageModel
@@ -168,8 +168,10 @@ public class MediaKitModel : PageModel
     // --- 6. Credentials ----------------------------------------------
     public IReadOnlyList<Credential> Credentials { get; } =
     [
-        new("Microsoft MVP", ".NET and Web Development"),
-        new(".NET Foundation", "Board member"),
+        new("Microsoft MVP", ".NET and Web Development",
+            "https://mvp.microsoft.com/en-US/MVP/profile/74f49478-532e-4f60-abc7-6c98a795b521"),
+        new(".NET Foundation", "Board member",
+            "https://dotnetfoundation.org/about/board-of-directors"),
         new("Apress author", "Software Architecture Made Simple (2026)"),
     ];
 
