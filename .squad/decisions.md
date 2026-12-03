@@ -309,6 +309,51 @@ All four requirements are met:
 - In-page targets on the AI, ArchAssessment and Manifesto pages have not been checked for scroll margin.
 - NU1903 warning on System.Security.Cryptography.Pkcs 10.0.0.
 
+### Decision: Media Kit Re-review — REJECT (main 32ddc77)
+- **Reviewer:** Tank (Tester)
+- **Date:** 2026-12-03
+- **Verdict:** REJECT. Static review; localhost was blocked. `dotnet build` passes.
+- **References:** Tank, Trinity, PR #28, PR #29, PR #30, PR #31, PR #32
+
+**Original blockers:**
+1. [TODO] placeholders: **OPEN**. 4 of 6 remain and they render: MediaKit.cshtml.cs:153 (past stages) and :163-165 (Complexity Audit, Simplification Sprint, Advisory Retainer).
+2. Headshots: **RESOLVED** by PR #28. 1000x1000 and 1000x1500 PNGs in wwwroot/images; placeholders removed.
+3. Past stages empty while the bios (:47, :52) name NDC/VSLive/KCDC/CodeMash: **OPEN**.
+4. Skip link: **RESOLVED** by PRs #29 and #30.
+5. Amazon link: **RESOLVED**. a.co/d/02Ohqcuv returns 404 to HEAD, but a GET redirects to amazon.com/dp/B0GT4N5MHS (softcover ISBN 9798868827754).
+
+**Still blocking:** the offer [TODO]s and the empty past stages. main deploys on every push, so both are live.
+
+**Medium:**
+- Headshots are about 2 MB of RGBA PNG, and the same file is used for display and download (MediaKit.cshtml:98,101).
+- The headshots have transparent backgrounds.
+- 1000px is web-only, not print size.
+
+**Low:**
+- The "Full length" caption should say three-quarter length (MediaKit.cshtml.cs:65).
+- New-tab links have no visible cue, and the sr-only cue is inconsistent across Amazon, Apress and the booklet (MediaKit.cshtml:225,266,269,310).
+- Credential Url check should use IsNullOrWhiteSpace (MediaKit.cshtml:223).
+- Prefer the canonical amazon.com/dp URL.
+- GetAllSubscribersAsync is dead code after PR #31.
+- Git history still holds one subscriber row (likely the owner's test signup) at commits d0f1093..7b36150.
+
+**Non-blockers still open:**
+- The contact address is a personal live.com address.
+- book-cover-hires.jpg is identical to book-cover.jpg.
+- The talk copy still has contrast lines.
+- Ghost-button borders are about 1.7:1.
+- There is no htmx fallback, and htmx loads from unpkg without SRI.
+- System.Security.Cryptography.Pkcs 10.0.0 now triggers NU1903 and NU1902, likely via MailKit.
+- The INETA and PASS claims are unconfirmed. The .NET Foundation claim is now confirmed (PR #32).
+
+**Content needed from Woody:**
+1. Past stages, with years.
+2. The three offer descriptions.
+3. Print-resolution headshots, and either a solid-background version or confirmation that transparent cutouts are intended.
+4. A high-res cover from Apress.
+5. Confirmation of INETA, PASS and the MVP category.
+6. A decision on a business contact email.
+
 ### Decision: Gated Book Download — Contact Capture in SQLite
 - **Author:** Neo (Lead)
 - **Date:** 2026-06-04T19:11:30.363-04:00
