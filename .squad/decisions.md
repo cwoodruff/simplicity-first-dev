@@ -38,6 +38,24 @@ Triaged and assigned all 4 Phase 1 ("Truth Pass") issues from the GitHub milesto
 
 **Rationale:** All 4 issues can start in parallel. No cross-layer dependencies; each is isolated page/copy change.
 
+### Decision: Tank Phase 1 Audit — Banned-Words Violations
+- **Author:** Tank (Tester)
+- **Date:** 2026-06-05T12:20:47.659-04:00
+- **Status:** Audit Complete
+
+Banned-words audit completed across all primary pages (Index, Manifesto, AI, Assessment) and essay markdown.
+
+**Violations Found: 2 words across 3 instances, all in Index.cshtml:**
+1. "cutting-edge" — line 626 (essay preview card fallback text)
+2. "robust" — line 633 (essay preview card fallback text)
+3. "robust" — line 813 (author bio paragraph)
+
+**Impact:** High on lines 626, 633 (visible on front page); Critical on line 813 (author bio, trust-building point).
+
+**Fix Owner:** Trinity (copy). Single focused edit of three phrases achieves full compliance.
+
+**Audit Scope:** Index.cshtml, Manifesto.cshtml, AI.cshtml, ArchAssessment.cshtml, manifesto.md, Essays/* — No violations in Manifesto.cshtml, AI.cshtml, ArchAssessment.cshtml, or essay markdown.
+
 ### Decision: Phase 2 ("Hero Discipline") Closeout
 - **Author:** Neo (Lead)
 - **Date:** 2026-06-05T21:07:09.893-04:00
@@ -203,6 +221,21 @@ Both can start in parallel. #11 logically waits for #10 merge but can draft in p
 
 **Next:** Trinity picks up #10 immediately. Both available in parallel. Expect single coordinated PR on `squad/10-phase4-flow-pass` following pattern established by Phases 1–3.
 
+### Decision: Brand Redesign Plan Decomposition into GitHub Issues
+- **Author:** Neo (Lead)
+- **Date:** 2026-06-05T12:13:24.493-04:00
+- **Status:** Implemented
+
+Decomposed the Simplicity-First Brand Redesign Plan (4 phases, 62 lines) into 11 GitHub issues, organized by phase. Milestones created as phase containers. Issues include concrete acceptance criteria, references to plan sections, and enough detail for implementation without constant plan re-reading.
+
+**Phases & Issue Mapping:**
+- **Phase 1 (Truth Pass):** 4 issues — fix pricing, book parts, banned words, site audit
+- **Phase 2 (Hero Discipline):** 3 issues — strip generic copy, standardize templates, fix logo collision
+- **Phase 3 (Method in 60s):** 2 issues — add filters card section, compress philosophy quotes
+- **Phase 4 (Flow & Conversion):** 2 issues — resequence narrative, enable content visibility
+
+**Key choices:** One issue per discrete user-visible outcome; acceptance criteria prioritize verifiability; phase dependencies and rationale documented in issues.
+
 ---
 
 ## Active Decisions
@@ -246,21 +279,6 @@ Both can start in parallel. #11 logically waits for #10 merge but can draft in p
 
 **Recommendation:** Reference in copilot-instructions.md as-is; style enforcement and test infrastructure to be added separately.
 
-### Decision: Brand Redesign Plan Decomposition into GitHub Issues
-- **Author:** Neo (Lead)
-- **Date:** 2026-06-05T12:13:24.493-04:00
-- **Status:** Implemented
-
-Decomposed the Simplicity-First Brand Redesign Plan (4 phases, 62 lines) into 11 GitHub issues, organized by phase. Milestones created as phase containers. Issues include concrete acceptance criteria, references to plan sections, and enough detail for implementation without constant plan re-reading.
-
-**Phases & Issue Mapping:**
-- **Phase 1 (Truth Pass):** 4 issues — fix pricing, book parts, banned words, site audit
-- **Phase 2 (Hero Discipline):** 3 issues — strip generic copy, standardize templates, fix logo collision
-- **Phase 3 (Method in 60s):** 2 issues — add filters card section, compress philosophy quotes
-- **Phase 4 (Flow & Conversion):** 2 issues — resequence narrative, enable content visibility
-
-**Key choices:** One issue per discrete user-visible outcome; acceptance criteria prioritize verifiability; phase dependencies and rationale documented in issues.
-
 ### Decision: Playwright MCP Server Configuration
 - **Author:** Switch (Backend Dev)
 - **Date:** 2026-06-05T11:52:08.151-04:00
@@ -275,24 +293,6 @@ Added Playwright MCP server entry to `.copilot/mcp-config.json`:
 ```
 
 Follows existing config pattern (npx, args array). No secrets required. Enables Copilot agents and developers to use Playwright MCP for browser automation without additional setup.
-
-### Decision: Tank Phase 1 Audit — Banned-Words Violations
-- **Author:** Tank (Tester)
-- **Date:** 2026-06-05T12:20:47.659-04:00
-- **Status:** Audit Complete
-
-Banned-words audit completed across all primary pages (Index, Manifesto, AI, Assessment) and essay markdown.
-
-**Violations Found: 2 words across 3 instances, all in Index.cshtml:**
-1. "cutting-edge" — line 626 (essay preview card fallback text)
-2. "robust" — line 633 (essay preview card fallback text)
-3. "robust" — line 813 (author bio paragraph)
-
-**Impact:** High on lines 626, 633 (visible on front page); Critical on line 813 (author bio, trust-building point).
-
-**Fix Owner:** Trinity (copy). Single focused edit of three phrases achieves full compliance.
-
-**Audit Scope:** Index.cshtml, Manifesto.cshtml, AI.cshtml, ArchAssessment.cshtml, manifesto.md, Essays/* — No violations in Manifesto.cshtml, AI.cshtml, ArchAssessment.cshtml, or essay markdown.
 
 ## Governance
 
