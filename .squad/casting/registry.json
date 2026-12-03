@@ -1,32 +1,49 @@
 {
+  "schema": "squad-agent-provenance/v1",
+  "schema_version": 1,
+  "revision": 1,
+  "generated_at": "2026-12-03T12:11:33.371Z",
   "agents": {
     "lead": {
       "persistent_name": "Neo",
       "universe": "The Matrix",
       "created_at": "2026-06-04T19:11:30.363-04:00",
       "legacy_named": false,
-      "status": "active"
+      "status": "active",
+      "display_name": "Neo",
+      "role": "lead",
+      "updated_at": "2026-06-04T19:11:30.363-04:00"
     },
     "frontend-dev": {
       "persistent_name": "Trinity",
       "universe": "The Matrix",
       "created_at": "2026-06-04T19:11:30.363-04:00",
       "legacy_named": false,
-      "status": "active"
+      "status": "active",
+      "display_name": "Trinity",
+      "role": "frontend-dev",
+      "updated_at": "2026-06-04T19:11:30.363-04:00"
     },
     "backend-dev": {
       "persistent_name": "Switch",
       "universe": "The Matrix",
       "created_at": "2026-06-04T19:11:30.363-04:00",
       "legacy_named": false,
-      "status": "active"
+      "status": "active",
+      "display_name": "Switch",
+      "role": "backend-dev",
+      "updated_at": "2026-06-04T19:11:30.363-04:00"
     },
     "tester": {
       "persistent_name": "Tank",
       "universe": "The Matrix",
       "created_at": "2026-06-04T19:11:30.363-04:00",
       "legacy_named": false,
-      "status": "active"
+      "status": "active",
+      "display_name": "Tank",
+      "role": "tester",
+      "updated_at": "2026-06-04T19:11:30.363-04:00"
     }
-  }
+  },
+  "transaction_id": "960c0c93-24f1-4046-9bbf-52ee384d1100"
 }
