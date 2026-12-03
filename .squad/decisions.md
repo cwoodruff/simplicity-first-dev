@@ -261,6 +261,54 @@ Decomposed the Simplicity-First Brand Redesign Plan (4 phases, 62 lines) into 11
 
 **Update (2026-12-03):** Headshot findings (placeholder captions/alt text and blank headshot downloads, ship blocker 2) were resolved by PR #28 (main 4cc8291), which replaced the placeholders with real headshots. Remaining blockers are in revision (Trinity, branch fix/media-kit-a11y) or awaiting owner content.
 
+### Decision: Media Kit A11y Fixes Re-review — APPROVE (f35a6b9)
+- **Reviewer:** Tank (Tester). **Author:** Trinity.
+- **Date:** 2026-12-03
+- **Verdict:** APPROVE. This is a static review: the sandbox blocked localhost, so nothing was tested in a browser.
+- **References:** Tank, Trinity, f35a6b9, fix/media-kit-a11y
+
+All six requirements are met on code reading:
+1. Skip link and in-page anchors move focus and respect reduced motion (site.js:79-103, site.css:249-252).
+2. A live region inside the dialog, outside the htmx swap target, announces "Copied".
+3. The modal close button no longer overlaps text at small widths.
+4. The bio copy buttons are named "Copy 50/100/200-word bio".
+5. The homepage footer says Woody Technology Studio LLC.
+6. The stale IsDraft comment is removed.
+
+`dotnet build` passes and `node --check site.js` passes.
+
+**Advisories, all pre-existing or optional:**
+- Error.cshtml and Subscribers.cshtml have no #main-content skip target.
+- The [tabindex="-1"]:focus outline rule is broad.
+- Homepage section headings sit under the fixed nav (needs scroll-mt).
+- The dialog live region text is not cleared on close.
+- Links to other pages and Back-button focus are not covered.
+
+**Manual checks before release:** skip link and VoiceOver on 5 pages; reduced motion; mobile menu at 375px; VoiceOver "Copied" in the modal; modal layout at 375, 640 and 1024px; focus return on Escape, X and backdrop (including Safari); bio button names in the VoiceOver rotor; homepage footer visual check.
+
+**Media kit still blocked on owner content:** past stages, three offer descriptions, the Amazon link and the board claims.
+
+**Update:** Merged to main via PR #29 (0250f5b).
+
+### Decision: A11y Follow-ups Review — APPROVE (b242a39)
+- **Reviewer:** Tank (Tester). **Author:** Trinity.
+- **Date:** 2026-12-03
+- **Verdict:** APPROVE. This was a static review; the user will check it in a browser.
+- **References:** Tank, Trinity, b242a39, fix/a11y-followups
+
+All four requirements are met:
+1. Error.cshtml:7,28 and Subscribers.cshtml:4,40 now have main#main-content. There is no nested main, CRLF line endings and the BOM are preserved, and there is no churn beyond those lines.
+2. The focus-outline suppression is narrowed to [data-anchor-target]:focus (site.css:244-248). site.js:100-103 sets the attribute only when it adds tabindex.
+3. All homepage in-page targets have scroll-mt-20 (80px), which clears the nav at about 72px. #buy already has scroll-mt-24.
+4. The live region is cleared on the dialog close event (site.js:187-192), which covers Escape, the X button and a backdrop click.
+
+`dotnet build` passes with 0 errors (NU1903 warnings were already there) and `node --check site.js` passes.
+
+**Advisories:**
+- The 50ms announceCopy timer can re-set the text if the dialog closes inside that window.
+- In-page targets on the AI, ArchAssessment and Manifesto pages have not been checked for scroll margin.
+- NU1903 warning on System.Security.Cryptography.Pkcs 10.0.0.
+
 ### Decision: Gated Book Download — Contact Capture in SQLite
 - **Author:** Neo (Lead)
 - **Date:** 2026-06-04T19:11:30.363-04:00
