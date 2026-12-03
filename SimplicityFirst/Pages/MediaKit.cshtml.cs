@@ -14,7 +14,7 @@ namespace SimplicityFirst.Pages;
 // ====================================================================
 
 public record Bio(string Label, string Text);
-public record Headshot(string PreviewSrc, string DownloadHref, string Alt, string Caption);
+public record Headshot(string Src, string Alt, string Caption, int Width, int Height);
 public record Talk(
     string Slug,
     string Title,
@@ -55,16 +55,16 @@ public class MediaKitModel : PageModel
     ];
 
     // --- 3. Headshots ------------------------------------------------
-    // Placeholder files live in wwwroot/media-kit/. Replace them, and
-    // update the paths here if the file names or extensions change.
+    // Files live in wwwroot/images/. The same file is shown and offered
+    // for download; Width/Height must match the file's pixel size.
     public IReadOnlyList<Headshot> Headshots { get; } =
     [
-        new("/media-kit/headshot-1.png", "/media-kit/headshot-1-hires.png",
-            "Placeholder for headshot 1 of Chris Woodruff",
-            "[TODO: headshot 1, replace placeholder files]"),
-        new("/media-kit/headshot-2.png", "/media-kit/headshot-2-hires.png",
-            "Placeholder for headshot 2 of Chris Woodruff",
-            "[TODO: headshot 2, replace placeholder files]"),
+        new("/images/Chris-Woodruff-head-1000.png",
+            "Head-and-shoulders portrait of Chris Woodruff, smiling, wearing black-framed glasses and a dark short-sleeve shirt",
+            "Headshot", 1000, 1000),
+        new("/images/Chris-Woodruff-01-1000.png",
+            "Three-quarter-length portrait of Chris Woodruff standing, smiling, in a dark short-sleeve shirt and jeans",
+            "Full length", 1000, 1500),
     ];
 
     // --- 4. Speaking -------------------------------------------------
