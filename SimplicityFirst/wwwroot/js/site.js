@@ -126,6 +126,25 @@
         }
     });
 
+    // --- Copy buttons (media kit bios) ---
+    const copyStatus = document.getElementById('copy-status');
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const source = document.getElementById(btn.dataset.copyTarget);
+            const label = btn.querySelector('.copy-btn-label');
+            if (!source || !label) return;
+            try {
+                await navigator.clipboard.writeText(source.textContent.trim());
+                label.textContent = 'Copied';
+                if (copyStatus) copyStatus.textContent = 'Copied to clipboard.';
+            } catch {
+                label.textContent = 'Copy failed';
+                if (copyStatus) copyStatus.textContent = 'Copy failed. Select the text and copy it manually.';
+            }
+            setTimeout(() => { label.textContent = 'Copy'; }, 2000);
+        });
+    });
+
     // --- HTMX subscribe callback ---
     window.onSubscribeComplete = function (event) {
         const response = document.getElementById('subscribe-response');

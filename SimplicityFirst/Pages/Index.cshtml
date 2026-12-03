@@ -15,12 +15,13 @@
         <!-- Desktop Nav Links -->
         <div class="hidden md:flex items-center gap-6 lg:gap-8">
             <a href="#book" class="text-sm font-medium text-sf-muted hover:text-white transition-colors">The Book</a>
-            <a href="#contents" class="text-sm font-medium text-sf-muted hover:text-white transition-colors">Contents</a>
+            <a href="#contents" class="hidden lg:inline text-sm font-medium text-sf-muted hover:text-white transition-colors">Contents</a>
             <a href="#method" class="text-sm font-medium text-sf-muted hover:text-white transition-colors">Method</a>
-            <a href="#economics" class="text-sm font-medium text-sf-muted hover:text-white transition-colors">Economics</a>
+            <a href="#economics" class="hidden lg:inline text-sm font-medium text-sf-muted hover:text-white transition-colors">Economics</a>
             <a href="#author" class="text-sm font-medium text-sf-muted hover:text-white transition-colors">Author</a>
             <a href="#working-with-ai" class="text-sm font-medium text-sf-muted hover:text-white transition-colors">Working with AI</a>
             <a href="/ArchAssessment" class="text-sm font-medium text-sf-muted hover:text-white transition-colors">Assessment</a>
+            <a href="/media-kit" class="text-sm font-medium text-sf-muted hover:text-white transition-colors">Media Kit</a>
             <a href="#buy" class="inline-flex items-center justify-center px-4 py-2 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-xs tracking-[2px] uppercase rounded-sm transition-colors">Buy the Book</a>
         </div>
 
@@ -43,69 +44,80 @@
     <a href="#author" class="font-display text-3xl tracking-wide text-white hover:text-sf-red transition-colors">Author</a>
     <a href="#working-with-ai" class="font-display text-3xl tracking-wide text-white hover:text-sf-red transition-colors">Working with AI</a>
     <a href="/ArchAssessment" class="font-display text-3xl tracking-wide text-white hover:text-sf-red transition-colors">Assessment</a>
+    <a href="/media-kit" class="font-display text-3xl tracking-wide text-white hover:text-sf-red transition-colors">Media Kit</a>
     <a href="#buy" class="inline-flex items-center justify-center px-6 py-3 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-[2px] uppercase rounded-sm transition-colors">Buy the Book</a>
 </div>
 
 <main id="main-content">
 
     <!-- ============================================================ -->
-    <!-- 2. HERO SECTION                                              -->
+    <!-- 2. HERO: WHAT I DO + THREE CALLS TO ACTION                    -->
     <!-- ============================================================ -->
-    <section id="hero" class="hero-pattern relative min-h-screen flex items-center pt-20 overflow-hidden" aria-label="Hero">
+    <section id="hero" class="hero-pattern relative pt-32 pb-20 lg:pt-40 lg:pb-24 overflow-hidden" aria-label="What I do">
         <div class="absolute top-0 right-0 w-1/2 h-full opacity-5 pointer-events-none" style="background: linear-gradient(135deg, transparent 40%, #E31B23 40%, #E31B23 41%, transparent 41%);"></div>
 
-        <div class="max-w-content mx-auto px-6 py-20 lg:py-28 w-full">
-            <div class="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-12 lg:gap-16 items-center">
+        <div class="max-w-content mx-auto px-6 w-full relative">
+            <p class="font-mono text-xs uppercase tracking-[4px] text-sf-red-text animate-on-scroll">Chris Woodruff &middot; Simplicity-First</p>
+
+            <h1 class="mt-6 font-display text-5xl md:text-7xl lg:text-8xl tracking-tight leading-none max-w-5xl animate-on-scroll">
+                I help engineering leaders <span class="text-sf-red">price and cut</span> architectural complexity.
+            </h1>
+
+            <p class="mt-6 text-lg md:text-xl text-gray-300 leading-relaxed max-w-3xl animate-on-scroll stagger-1">
+                Complexity has a cost your team pays every day in time, money, and sleep. I help you measure it and remove the parts that are not worth keeping.
+            </p>
+
+            <ul class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 animate-on-scroll stagger-2" aria-label="Ways to work together">
+                <li>
+                    <a href="/media-kit#speaking" class="card-hover group flex h-full flex-col bg-sf-surface border border-sf-border rounded-sm p-6 lg:p-8">
+                        <span class="font-mono text-xs uppercase tracking-[3px] text-sf-red-text">Speaking</span>
+                        <span class="mt-4 font-display text-3xl tracking-tight text-white">Book a talk</span>
+                        <span class="mt-3 text-gray-300 text-sm leading-relaxed">Keynotes, sessions, and workshops on simpler architecture.</span>
+                        <span class="mt-auto pt-6 text-sm font-semibold uppercase tracking-[2px] text-white group-hover:text-sf-red-text">See talk topics &rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/ArchAssessment" class="card-hover group flex h-full flex-col bg-sf-surface border border-sf-border rounded-sm p-6 lg:p-8">
+                        <span class="font-mono text-xs uppercase tracking-[3px] text-sf-red-text">Consulting</span>
+                        <span class="mt-4 font-display text-3xl tracking-tight text-white">Request an Architecture Assessment</span>
+                        <span class="mt-3 text-gray-300 text-sm leading-relaxed">A fixed-scope review of your system, with a clear path to simplify it.</span>
+                        <span class="mt-auto pt-6 text-sm font-semibold uppercase tracking-[2px] text-white group-hover:text-sf-red-text">Start the assessment &rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/docs/Economics_of_Software_Architecture_Digital_V2.pdf" target="_blank" rel="noopener noreferrer" class="card-hover group flex h-full flex-col bg-sf-surface border border-sf-border rounded-sm p-6 lg:p-8">
+                        <span class="font-mono text-xs uppercase tracking-[3px] text-sf-red-text">Free PDF</span>
+                        <span class="mt-4 font-display text-3xl tracking-tight text-white">Download the Economics booklet</span>
+                        <span class="mt-3 text-gray-300 text-sm leading-relaxed">Essays on what architecture decisions cost and how to make the case for simpler systems.</span>
+                        <span class="mt-auto pt-6 text-sm font-semibold uppercase tracking-[2px] text-white group-hover:text-sf-red-text">Download the PDF &rarr;</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 2b. THE BOOK AS PROOF OF THE METHOD                           -->
+    <!-- ============================================================ -->
+    <section id="the-method-in-print" class="relative py-16 lg:py-20 bg-sf-surface" aria-labelledby="method-in-print-title">
+        <div class="max-w-content mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-[minmax(0,220px)_1fr] gap-10 items-center animate-on-scroll">
+                <img src="/images/book-cover.jpg" alt="Cover of Software Architecture Made Simple: A 'Simplicity-First' Approach to Software in the Age of Complexity by Chris Woodruff, published by Apress" width="827" height="1181" class="w-40 md:w-full max-w-[220px] h-auto rounded-sm border border-sf-border shadow-2xl shadow-black/60" />
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-[4px] text-sf-red mb-6 animate-on-scroll">Out now from Apress</p>
-
-                    <h1 class="font-display text-6xl md:text-7xl lg:text-8xl tracking-tight leading-none animate-on-scroll">
-                        Software Architecture <span class="text-sf-red">Made Simple</span>
-                    </h1>
-
-                    <p class="mt-6 font-display text-2xl md:text-3xl tracking-tight text-gray-200 animate-on-scroll stagger-1">
-                        A &lsquo;Simplicity-First&rsquo; Approach to Software in the Age of Complexity
-                    </p>
-
-                    <p class="mt-6 text-lg md:text-xl text-gray-300 leading-relaxed max-w-3xl animate-on-scroll stagger-1">
-                        Kill the bloat. Keep the path clear. The practical guide for developers, architects, and tech leaders who want systems people can understand, change, and trust.
-                    </p>
-
-                    <div class="mt-10 flex flex-wrap gap-12 animate-on-scroll stagger-2">
-                        <div class="flex flex-col gap-1">
-                            <span class="font-display text-4xl text-white tracking-wide">7</span>
-                            <span class="text-xs font-semibold uppercase tracking-[3px] text-sf-muted-dark">Parts</span>
-                        </div>
-                        <div class="flex flex-col gap-1">
-                            <span class="font-display text-4xl text-white tracking-wide">26</span>
-                            <span class="text-xs font-semibold uppercase tracking-[3px] text-sf-muted-dark">Chapters</span>
-                        </div>
-                        <div class="flex flex-col gap-1">
-                            <span class="font-display text-4xl text-white tracking-wide">700+</span>
-                            <span class="text-xs font-semibold uppercase tracking-[3px] text-sf-muted-dark">Pages</span>
-                        </div>
-                    </div>
-
-                    <div class="mt-10 flex flex-col sm:flex-row gap-4 animate-on-scroll stagger-3">
-                        <a href="https://a.co/d/09askWgo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
-                            Buy on Amazon &rarr;
-                        </a>
-                        <a href="https://link.springer.com/book/10.1007/979-8-8688-2776-1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 border border-sf-border hover:border-sf-red text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
-                            Buy from Springer
-                        </a>
-                    </div>
-
-                    <p class="mt-5 text-sm text-sf-muted max-w-2xl animate-on-scroll stagger-4">
-                        Available in softcover and eBook (EPUB and PDF). <a href="#contents" class="text-white underline decoration-sf-red underline-offset-4 hover:text-sf-red transition-colors">See what&rsquo;s inside &#8595;</a>
-                    </p>
-                </div>
-
-                <div class="animate-on-scroll stagger-2">
-                    <a href="https://a.co/d/09askWgo" target="_blank" rel="noopener noreferrer" class="block max-w-xs sm:max-w-sm mx-auto lg:mx-0 group">
-                        <img src="/images/book-cover.jpg" alt="Cover of Software Architecture Made Simple: A 'Simplicity-First' Approach to Software in the Age of Complexity by Chris Woodruff, published by Apress" width="827" height="1181" class="w-full h-auto rounded-sm border border-sf-border shadow-2xl shadow-black/60 group-hover:border-sf-red transition-colors" />
+                    <p class="font-mono text-xs uppercase tracking-[3px] text-sf-red-text">The method, in print</p>
+                    <h2 id="method-in-print-title" class="mt-3 font-display text-4xl md:text-5xl tracking-tight">Software Architecture Made Simple</h2>
+                    <p class="mt-2 text-sf-muted">Apress, 2026 &middot; 7 parts &middot; 26 chapters &middot; 700+ pages</p>
+                    <p class="mt-5 text-lg text-gray-300 leading-relaxed max-w-3xl">The book lays out the Simplicity-First method in full: the 2 AM Test, the Half-Rule, and how to count what complexity costs. It is the same method I bring to every talk and every assessment.</p>
+                    <a href="https://a.co/d/02Ohqcuv" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center justify-center px-8 py-4 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
+                        Buy the book &rarr;
                     </a>
                 </div>
             </div>
+
+            <p class="mt-12 pt-8 border-t border-sf-border text-gray-300 animate-on-scroll">
+                Event organizer, podcast host, or reporter? Bios, headshots, and talk topics are in the
+                <a href="/media-kit" class="text-white font-semibold underline decoration-sf-red underline-offset-4 hover:text-sf-red-text transition-colors">media kit &rarr;</a>
+            </p>
         </div>
     </section>
 
@@ -159,7 +171,7 @@
                         <h3 class="mt-3 font-display text-4xl tracking-tight">Software Architecture Made Simple</h3>
                         <p class="mt-2 text-sf-muted">Chris Woodruff &middot; Apress, 2026 &middot; 703 pages</p>
                         <div class="mt-6 flex flex-col sm:flex-row gap-4">
-                            <a href="https://a.co/d/09askWgo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
+                            <a href="https://a.co/d/02Ohqcuv" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
                                 Buy on Amazon &rarr;
                             </a>
                             <a href="https://link.springer.com/book/10.1007/979-8-8688-2776-1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 border border-sf-border hover:border-sf-red text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
@@ -304,7 +316,7 @@
             </div>
 
             <div class="mt-12 flex flex-col sm:flex-row items-center gap-4 animate-on-scroll">
-                <a href="https://a.co/d/09askWgo" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
+                <a href="https://a.co/d/02Ohqcuv" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
                     Read the Whole Thing &rarr;
                 </a>
                 <p class="text-sm text-sf-muted">Softcover and eBook on Amazon and Springer.</p>
@@ -614,7 +626,7 @@
                     <h3 class="mt-4 font-display text-3xl md:text-4xl tracking-tight">Get Software Architecture Made Simple</h3>
                     <p class="mt-4 text-gray-300 leading-relaxed">Seven parts and twenty-six chapters on spotting the Complexity Trap, counting its cost, and building systems a tired engineer can still fix at 2 AM.</p>
                     <div class="mt-8 flex flex-col sm:flex-row gap-4">
-                        <a href="https://a.co/d/09askWgo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
+                        <a href="https://a.co/d/02Ohqcuv" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
                             Buy on Amazon &rarr;
                         </a>
                         <a href="https://link.springer.com/book/10.1007/979-8-8688-2776-1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 border border-sf-border hover:border-sf-red text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
@@ -779,7 +791,7 @@
                 </div>
                 <p class="text-sf-muted text-sm">&copy; Copyright 2026. All rights reserved Christopher Woodruff.</p>
                 <p class="text-sf-muted-dark text-xs mt-2 font-mono">Powered by clarity, not complexity.</p>
-                <p class="text-sm mt-4"><a href="https://a.co/d/09askWgo" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white underline decoration-sf-red underline-offset-4 transition-colors">Software Architecture Made Simple</a> <span class="text-sf-muted">&mdash; out now from Apress</span></p>
+                <p class="text-sm mt-4"><a href="https://a.co/d/02Ohqcuv" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white underline decoration-sf-red underline-offset-4 transition-colors">Software Architecture Made Simple</a> <span class="text-sf-muted">&mdash; out now from Apress</span></p>
             </div>
 
             <!-- Navigation -->
@@ -798,6 +810,7 @@
                     <li><a href="/manifesto" class="text-sm text-gray-400 hover:text-white transition-colors">Manifesto</a></li>
                     <li><a href="/ai" class="text-sm text-gray-400 hover:text-white transition-colors">AI</a></li>
                     <li><a href="/ArchAssessment" class="text-sm text-gray-400 hover:text-white transition-colors">Assessment</a></li>
+                    <li><a href="/media-kit" class="text-sm text-gray-400 hover:text-white transition-colors">Media Kit</a></li>
                 </ul>
             </nav>
 
