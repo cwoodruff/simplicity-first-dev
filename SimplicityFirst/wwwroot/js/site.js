@@ -126,24 +126,43 @@
         }
     });
 
-    // --- Copy buttons (media kit bios) ---
+    // --- Copy buttons (media kit bios and talk abstracts) ---
+    // Delegated so buttons loaded later by htmx (talk modal) work too.
     const copyStatus = document.getElementById('copy-status');
-    document.querySelectorAll('.copy-btn').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-            const source = document.getElementById(btn.dataset.copyTarget);
-            const label = btn.querySelector('.copy-btn-label');
-            if (!source || !label) return;
-            try {
-                await navigator.clipboard.writeText(source.textContent.trim());
-                label.textContent = 'Copied';
-                if (copyStatus) copyStatus.textContent = 'Copied to clipboard.';
-            } catch {
-                label.textContent = 'Copy failed';
-                if (copyStatus) copyStatus.textContent = 'Copy failed. Select the text and copy it manually.';
-            }
-            setTimeout(() => { label.textContent = 'Copy'; }, 2000);
-        });
+    document.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+        const source = document.getElementById(btn.dataset.copyTarget);
+        const label = btn.querySelector('.copy-btn-label');
+        if (!source || !label) return;
+        try {
+            await navigator.clipboard.writeText(source.textContent.trim());
+            label.textContent = 'Copied';
+            if (copyStatus) copyStatus.textContent = 'Copied to clipboard.';
+        } catch {
+            label.textContent = 'Copy failed';
+            if (copyStatus) copyStatus.textContent = 'Copy failed. Select the text and copy it manually.';
+        }
+        setTimeout(() => { label.textContent = 'Copy'; }, 2000);
     });
+
+    // --- Talk detail modal (media kit) ---
+    // htmx loads the talk into #talk-modal-content; open the dialog once it lands.
+    const talkModal = document.getElementById('talk-modal');
+    if (talkModal) {
+        document.body.addEventListener('htmx:afterSwap', (e) => {
+            if (e.detail.target.id !== 'talk-modal-content') return;
+            if (!talkModal.open) talkModal.showModal();
+            talkModal.scrollTop = 0;
+        });
+        // Click on the backdrop closes the dialog.
+        talkModal.addEventListener('click', (e) => {
+            if (e.target === talkModal) talkModal.close();
+        });
+        talkModal.addEventListener('close', () => {
+            document.getElementById('talk-modal-content').innerHTML = '';
+        });
+    }
 
     // --- HTMX subscribe callback ---
     window.onSubscribeComplete = function (event) {
