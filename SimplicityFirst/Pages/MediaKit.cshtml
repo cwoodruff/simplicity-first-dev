@@ -71,11 +71,10 @@
                     <div class="border border-sf-border rounded-sm bg-sf-black p-6 lg:p-8">
                         <div class="flex items-center justify-between gap-4">
                             <h3 class="font-mono text-xs uppercase tracking-[3px] text-sf-red-text">@bio.Label</h3>
-                            <button type="button" class="copy-btn inline-flex items-center gap-2 px-4 py-2 border border-sf-border hover:border-sf-red text-white text-xs font-semibold tracking-[2px] uppercase rounded-sm transition-colors" data-copy-target="@bioId" aria-describedby="@(bioId)-label">
+                            <button type="button" class="copy-btn inline-flex items-center gap-2 px-4 py-2 border border-sf-border hover:border-sf-red text-white text-xs font-semibold tracking-[2px] uppercase rounded-sm transition-colors" data-copy-target="@bioId" aria-label="Copy @(bio.Label.Replace(" words", "-word")) bio">
                                 <span class="copy-btn-label">Copy</span>
                             </button>
                         </div>
-                        <span id="@(bioId)-label" class="sr-only">@bio.Label bio</span>
                         <p id="@bioId" class="mt-4 text-gray-300 leading-relaxed whitespace-pre-line">@bio.Text</p>
                     </div>
                 }
@@ -146,12 +145,17 @@
 
             <dialog id="talk-modal" aria-labelledby="talk-modal-title"
                     class="talk-modal w-[calc(100%-2rem)] max-w-3xl max-h-[90vh] p-0 bg-sf-surface text-white border border-sf-border rounded-sm backdrop:bg-sf-black/90">
-                <form method="dialog" class="sticky top-0 z-10 flex justify-end">
-                    <button type="submit" class="m-3 inline-flex items-center justify-center w-10 h-10 bg-sf-black/80 border border-sf-border hover:border-sf-red text-white rounded-sm transition-colors" aria-label="Close">
+                @* Below sm the close button sits in a solid bar so text never scrolls under it.
+                   From sm up the bar collapses to zero height and the button floats over the image;
+                   _TalkDetail adds right padding so the text column clears it. *@
+                <form method="dialog" class="sticky top-0 z-10 flex justify-end bg-sf-surface border-b border-sf-border sm:h-0 sm:bg-transparent sm:border-0">
+                    <button type="submit" class="m-2 sm:m-3 inline-flex items-center justify-center w-10 h-10 bg-sf-black/80 border border-sf-border hover:border-sf-red text-white rounded-sm transition-colors" aria-label="Close">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                     </button>
                 </form>
-                <div id="talk-modal-content" class="-mt-16"></div>
+                <div id="talk-modal-content"></div>
+                @* Inside the dialog: showModal() makes #copy-status (outside it) inert. *@
+                <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
             </dialog>
 
             <div class="mt-12 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 items-end">
