@@ -240,6 +240,27 @@ Decomposed the Simplicity-First Brand Redesign Plan (4 phases, 62 lines) into 11
 
 ## Active Decisions
 
+### Decision: Media Kit Review — REJECT (main 7b36150)
+- **Reviewer:** Tank (Tester)
+- **Date:** 2026-12-03 (recorded 2026-12-03T23-04-44)
+- **Verdict:** REJECT (review only; no code changed)
+- **References:** Tank, Trinity, PR #21, PR #22, PR #23, PR #25, PR #26
+
+**Ship blockers:**
+1. Six [TODO] placeholders plus "Placeholder" headshot alt text are live on simplicity-first.dev/media-kit (MediaKit.cshtml.cs:63-67, :155, :165-167).
+2. Headshot files (wwwroot/media-kit/headshot-{1,2}[-hires].png) are blank #333 rectangles.
+3. Past stages is empty while bios name NDC, VSLive, KCDC, CodeMash (MediaKit.cshtml.cs:49,54 vs :155).
+4. site.js:80-90 smooth-scroll handler cancels anchor clicks without moving focus, breaking the skip link sitewide (WCAG 2.4.1).
+5. Amazon short link https://a.co/d/02Ohqcuv unconfirmable via HEAD; needs a manual check or a canonical amazon.com/dp/ASIN link.
+
+**Notable non-blockers:** live region outside the modal dialog (copy status likely not announced); sticky close button overlaps ~28px of text at 375px; .NET Foundation/INETA/PASS board claims need owner confirmation; personal live.com contact address; book-cover-hires.jpg is not high-res; homepage footer still says Christopher Woodruff instead of Woody Technology Studio LLC.
+
+**Passed:** contrast on mono labels (>=5.3:1), heading order, modal aria-labelledby, alt="" on talk images, anchors, local files, ISBNs, page count, year, bio word counts, banned-words list.
+
+**Revision routing (per reviewer lockout):** the original author may not self-revise. Suggested: Trinity for the page and copy fixes, and the owner (Woody) for the headshots, past stages, offers and board claims.
+
+**Update (2026-12-03):** Headshot findings (placeholder captions/alt text and blank headshot downloads, ship blocker 2) were resolved by PR #28 (main 4cc8291), which replaced the placeholders with real headshots. Remaining blockers are in revision (Trinity, branch fix/media-kit-a11y) or awaiting owner content.
+
 ### Decision: Gated Book Download — Contact Capture in SQLite
 - **Author:** Neo (Lead)
 - **Date:** 2026-06-04T19:11:30.363-04:00
