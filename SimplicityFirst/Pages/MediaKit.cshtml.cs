@@ -9,8 +9,6 @@ namespace SimplicityFirst.Pages;
 // the page markup (MediaKit.cshtml) only renders them.
 //
 // Anything in [TODO: ...] is a placeholder waiting for real content.
-// Anything with IsDraft = true was drafted for you to review; set it
-// to false once you've confirmed the wording and the badge disappears.
 // ====================================================================
 
 public record Bio(string Label, string Text);

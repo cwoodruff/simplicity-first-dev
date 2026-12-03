@@ -76,17 +76,30 @@
         });
     });
 
-    // --- Smooth scroll for anchor links (fallback for older browsers) ---
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener('click', (e) => {
-            const targetId = anchor.getAttribute('href');
-            if (targetId === '#') return;
-            const target = document.querySelector(targetId);
-            if (target) {
-                e.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
+    // --- In-page anchor links (skip link, section nav) ---
+    // Scroll to the target AND move keyboard focus there, so the skip link
+    // and section links work for keyboard and screen reader users.
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const anchor = e.target.closest('a[href^="#"]');
+        if (!anchor) return;
+        const hash = anchor.getAttribute('href');
+        if (hash === '#') return;
+        let target = null;
+        try {
+            target = document.getElementById(decodeURIComponent(hash.slice(1)));
+        } catch {
+            return;
+        }
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', block: 'start' });
+        if (!target.matches('a[href], button, input, select, textarea, [tabindex]')) {
+            target.setAttribute('tabindex', '-1');
+        }
+        target.focus({ preventScroll: true });
+        if (location.hash !== hash) history.pushState(null, '', hash);
     });
 
     // --- Thank-you modal ---
@@ -128,7 +141,16 @@
 
     // --- Copy buttons (media kit bios and talk abstracts) ---
     // Delegated so buttons loaded later by htmx (talk modal) work too.
-    const copyStatus = document.getElementById('copy-status');
+    // Announce through the live region nearest the button: the one inside the
+    // talk dialog when open (the rest of the page is inert), else #copy-status.
+    function announceCopy(btn, message) {
+        const dialog = btn.closest('dialog');
+        const status = (dialog && dialog.querySelector('[data-copy-status]')) || document.getElementById('copy-status');
+        if (!status) return;
+        // Clear first so a repeated message is announced again.
+        status.textContent = '';
+        setTimeout(() => { status.textContent = message; }, 50);
+    }
     document.addEventListener('click', async (e) => {
         const btn = e.target.closest('.copy-btn');
         if (!btn) return;
@@ -138,10 +160,10 @@
         try {
             await navigator.clipboard.writeText(source.textContent.trim());
             label.textContent = 'Copied';
-            if (copyStatus) copyStatus.textContent = 'Copied to clipboard.';
+            announceCopy(btn, 'Copied to clipboard.');
         } catch {
             label.textContent = 'Copy failed';
-            if (copyStatus) copyStatus.textContent = 'Copy failed. Select the text and copy it manually.';
+            announceCopy(btn, 'Copy failed. Select the text and copy it manually.');
         }
         setTimeout(() => { label.textContent = 'Copy'; }, 2000);
     });
