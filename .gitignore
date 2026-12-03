@@ -452,3 +452,4 @@ images/.DS_Store
 .squad/.cache/
 .squad/backend/
 .squad-workstream
+/SimplicityFirst/bin
