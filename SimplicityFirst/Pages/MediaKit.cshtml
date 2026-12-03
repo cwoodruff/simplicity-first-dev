@@ -92,15 +92,15 @@
             <div class="accent-line mb-6"></div>
             <h2 id="headshots-title" class="font-display text-5xl md:text-6xl tracking-tight">Headshots</h2>
 
-            <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl">
+            <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl items-start">
                 @foreach (var shot in Model.Headshots)
                 {
                     <figure class="border border-sf-border rounded-sm bg-sf-surface p-4">
-                        <img src="@shot.PreviewSrc" alt="@shot.Alt" width="600" height="750" loading="lazy" class="w-full h-auto rounded-sm" />
+                        <img src="@shot.Src" alt="@shot.Alt" width="@shot.Width" height="@shot.Height" loading="lazy" class="w-full h-auto rounded-sm" />
                         <figcaption class="mt-4 flex flex-wrap items-center justify-between gap-3">
-                            <span class="text-sm text-sf-muted">@shot.Caption</span>
-                            <a href="@shot.DownloadHref" download class="inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-sf-red underline-offset-4 hover:text-sf-red-text">
-                                Download high-res
+                            <span class="text-sm text-gray-200">@shot.Caption <span class="text-sf-muted">&middot; @shot.Width &times; @shot.Height PNG</span></span>
+                            <a href="@shot.Src" download class="inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-sf-red underline-offset-4 hover:text-sf-red-text">
+                                Download<span class="sr-only"> @shot.Caption.ToLowerInvariant() image</span>
                             </a>
                         </figcaption>
                     </figure>
