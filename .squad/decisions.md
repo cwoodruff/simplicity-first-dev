@@ -23,6 +23,21 @@ Phase 1 ("Truth Pass") milestone is now closed. All 4 credibility-fix issues (#1
 
 **Next:** Phase 2 ("Hero Discipline") can now proceed. Issues #5–#7 are queued and ready for assignment.
 
+### Decision: Phase 1 — Truth Pass Issue Assignment & Sequencing
+- **Author:** Neo (Lead)
+- **Date:** 2026-06-05T12:20:47.659-04:00
+- **Status:** Executed
+
+Triaged and assigned all 4 Phase 1 ("Truth Pass") issues from the GitHub milestone. Created squad member labels and routed work per team routing rules.
+
+**Assignment:**
+- **#1 Fix pricing contradiction** → Trinity (Frontend Dev)
+- **#2 Fix book parts count** → Trinity (Frontend Dev)
+- **#3 Remove banned words from site copy** → Trinity (Frontend Dev)
+- **#4 Run full site copy audit** → Tank (Tester)
+
+**Rationale:** All 4 issues can start in parallel. No cross-layer dependencies; each is isolated page/copy change.
+
 ### Decision: Phase 2 ("Hero Discipline") Closeout
 - **Author:** Neo (Lead)
 - **Date:** 2026-06-05T21:07:09.893-04:00
@@ -48,6 +63,31 @@ Phase 2 ("Hero Discipline") milestone is now **closed**. All 3 hero issues (#5, 
 **Key Insight:** Like Phase 1 (Truth Pass), Phase 2 grouping editorial/UX work by common concern (hero discipline) reduced review overhead and ensured consistent delivery. Grouping similar fixes on one branch scales well for cohesive front-end improvements.
 
 **Next:** Phase 3 ("Method in 60s") is now ready to proceed. Issues #8–#9 queued.
+
+### Decision: Phase 2 ("Hero Discipline") Issue Assignment & Sequencing
+- **Author:** Neo (Lead)
+- **Date:** 2026-06-05T13:01:28.925-04:00
+- **Status:** Executed
+
+Triaged and assigned all 3 Phase 2 ("Hero Discipline") issues from the GitHub milestone. All assigned to Trinity as one coordinated hero pass.
+
+**Issues Assigned:**
+| Issue | Title | Owner | Status |
+|-------|-------|-------|--------|
+| #5 | Strip generic paragraph from hero sections | Trinity | squad:trinity |
+| #6 | Standardize all four heroes on Assessment template | Trinity | squad:trinity |
+| #7 | Fix floating logo collision in hero | Trinity | squad:trinity |
+
+**Rationale:** All three issues are frontend-only fixes. Per routing, Page UX and forms route to Trinity. These form a coherent hero discipline pass with shared context (Assessment page and hero sections), low cross-dependency, and reduced review overhead when grouped.
+
+**Acceptance Criteria:**
+- Generic paragraph language removed from all hero sections
+- Assessment page hero sections follow established template pattern
+- Logo collision resolved; no regression on other sections
+- Desktop and mobile viewports tested; responsive layout holds
+- Brand consistency verified across all four heroes
+
+**Key Insight:** Hero discipline is a single coherent improvement. Grouping reduces cognitive overhead and improves consistency review, similar to Phase 1 Truth Pass.
 
 ### Decision: Phase 3 ("Method in 60 Seconds") Closeout
 - **Author:** Neo (Lead)
@@ -80,6 +120,33 @@ Phase 3 ("The Method in 60 Seconds") milestone is now **closed**. All 2 method-s
 - **Commit:** Single commit from Chris + Copilot with Phase 3 work and Trinity squad decision document
 
 **Next:** Phase 4 ("Flow & Conversion") is queued and ready for triage once Phase 3 PR #14 merges.
+
+### Decision: Phase 3 ("Method in 60 Seconds") Triage & Assignment
+- **Author:** Neo (Lead)
+- **Date:** 2026-06-05T21:19:39.121-04:00
+- **Status:** Executed
+
+Triaged GitHub milestone "Phase 3: The Method in 60 Seconds" (2 issues) and assigned both to Trinity as a coordinated UX/content pass.
+
+**Issues Assigned:**
+| Issue | Title | Owner | Sequence | Status |
+|-------|-------|-------|----------|--------|
+| #8 | Add "The Method in 60 Seconds" section with Three Filters cards | squad:trinity | PRIMARY | Ready to start |
+| #9 | Compress and demote philosophy blockquotes | squad:trinity | SECONDARY | Ready to start |
+
+**Triage Rationale:** Both issues are pure page UX/content work (information architecture redesign + card layout + copy writing). Per `.squad/routing.md`, page UX and forms → Trinity. No backend, data, or code-logic dependencies.
+
+**Sequencing:**
+- **#8 (PRIMARY):** Add Three Filters card section below hero; removes scroll depth; reader reaches method immediately post-hero
+- **#9 (SECONDARY):** Compress philosophy blockquotes; depends on #8 merge but can draft in parallel
+
+**Pattern Observation:** Phase 3 mirrors Phase 1 (Truth Pass) and Phase 2 (Hero Discipline) — grouped editorial/UX work by common concern. This strategy consistently delivers reduced review overhead, consistent brand voice, and atomic verifiable completion.
+
+**Acceptance Criteria:**
+- **#8:** Three equal-width cards (responsive); Complexity Trap intro one sentence; brand-consistent styling; no scroll on desktop
+- **#9:** Blockquotes reduced and repositioned; flow validated; word count significantly reduced; responsive tested
+
+**Next:** Trinity picks up #8 immediately. Both available in parallel; Trinity sequences as needed.
 
 ### Decision: Phase 4 ("Flow and Conversion") Closeout
 - **Author:** Neo (Lead)
@@ -139,33 +206,6 @@ Both can start in parallel. #11 logically waits for #10 merge but can draft in p
 ---
 
 ## Active Decisions
-
-### Decision: Phase 3 ("Method in 60 Seconds") Triage & Assignment
-- **Author:** Neo (Lead)
-- **Date:** 2026-06-05T21:19:39.121-04:00
-- **Status:** Executed
-
-Triaged GitHub milestone "Phase 3: The Method in 60 Seconds" (2 issues) and assigned both to Trinity as a coordinated UX/content pass.
-
-**Issues Assigned:**
-| Issue | Title | Owner | Sequence | Status |
-|-------|-------|-------|----------|--------|
-| #8 | Add "The Method in 60 Seconds" section with Three Filters cards | squad:trinity | PRIMARY | Ready to start |
-| #9 | Compress and demote philosophy blockquotes | squad:trinity | SECONDARY | Ready to start |
-
-**Triage Rationale:** Both issues are pure page UX/content work (information architecture redesign + card layout + copy writing). Per `.squad/routing.md`, page UX and forms → Trinity. No backend, data, or code-logic dependencies.
-
-**Sequencing:**
-- **#8 (PRIMARY):** Add Three Filters card section below hero; removes scroll depth; reader reaches method immediately post-hero
-- **#9 (SECONDARY):** Compress philosophy blockquotes; depends on #8 merge but can draft in parallel
-
-**Pattern Observation:** Phase 3 mirrors Phase 1 (Truth Pass) and Phase 2 (Hero Discipline) — grouped editorial/UX work by common concern. This strategy consistently delivers reduced review overhead, consistent brand voice, and atomic verifiable completion.
-
-**Acceptance Criteria:**
-- **#8:** Three equal-width cards (responsive); Complexity Trap intro one sentence; brand-consistent styling; no scroll on desktop
-- **#9:** Blockquotes reduced and repositioned; flow validated; word count significantly reduced; responsive tested
-
-**Next:** Trinity picks up #8 immediately. Both available in parallel; Trinity sequences as needed.
 
 ### Decision: Gated Book Download — Contact Capture in SQLite
 - **Author:** Neo (Lead)
@@ -236,21 +276,6 @@ Added Playwright MCP server entry to `.copilot/mcp-config.json`:
 
 Follows existing config pattern (npx, args array). No secrets required. Enables Copilot agents and developers to use Playwright MCP for browser automation without additional setup.
 
-### Decision: Phase 1 — Truth Pass Issue Assignment & Sequencing
-- **Author:** Neo (Lead)
-- **Date:** 2026-06-05T12:20:47.659-04:00
-- **Status:** Executed
-
-Triaged and assigned all 4 Phase 1 ("Truth Pass") issues from the GitHub milestone. Created squad member labels and routed work per team routing rules.
-
-**Assignment:**
-- **#1 Fix pricing contradiction** → Trinity (Frontend Dev)
-- **#2 Fix book parts count** → Trinity (Frontend Dev)
-- **#3 Remove banned words from site copy** → Trinity (Frontend Dev)
-- **#4 Run full site copy audit** → Tank (Tester)
-
-**Rationale:** All 4 issues can start in parallel. No cross-layer dependencies; each is isolated page/copy change.
-
 ### Decision: Tank Phase 1 Audit — Banned-Words Violations
 - **Author:** Tank (Tester)
 - **Date:** 2026-06-05T12:20:47.659-04:00
@@ -268,31 +293,6 @@ Banned-words audit completed across all primary pages (Index, Manifesto, AI, Ass
 **Fix Owner:** Trinity (copy). Single focused edit of three phrases achieves full compliance.
 
 **Audit Scope:** Index.cshtml, Manifesto.cshtml, AI.cshtml, ArchAssessment.cshtml, manifesto.md, Essays/* — No violations in Manifesto.cshtml, AI.cshtml, ArchAssessment.cshtml, or essay markdown.
-
-### Decision: Phase 2 ("Hero Discipline") Issue Assignment & Sequencing
-- **Author:** Neo (Lead)
-- **Date:** 2026-06-05T13:01:28.925-04:00
-- **Status:** Executed
-
-Triaged and assigned all 3 Phase 2 ("Hero Discipline") issues from the GitHub milestone. All assigned to Trinity as one coordinated hero pass.
-
-**Issues Assigned:**
-| Issue | Title | Owner | Status |
-|-------|-------|-------|--------|
-| #5 | Strip generic paragraph from hero sections | Trinity | squad:trinity |
-| #6 | Standardize all four heroes on Assessment template | Trinity | squad:trinity |
-| #7 | Fix floating logo collision in hero | Trinity | squad:trinity |
-
-**Rationale:** All three issues are frontend-only fixes. Per routing, Page UX and forms route to Trinity. These form a coherent hero discipline pass with shared context (Assessment page and hero sections), low cross-dependency, and reduced review overhead when grouped.
-
-**Acceptance Criteria:**
-- Generic paragraph language removed from all hero sections
-- Assessment page hero sections follow established template pattern
-- Logo collision resolved; no regression on other sections
-- Desktop and mobile viewports tested; responsive layout holds
-- Brand consistency verified across all four heroes
-
-**Key Insight:** Hero discipline is a single coherent improvement. Grouping reduces cognitive overhead and improves consistency review, similar to Phase 1 Truth Pass.
 
 ## Governance
 
