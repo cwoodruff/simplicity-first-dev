@@ -1,0 +1,51 @@
+@model SimplicityFirst.Pages.Talk
+@* Modal body for a media kit talk. Loaded by htmx into #talk-modal-content. *@
+<img src="@Model.ImageSrc" alt="" width="1200" height="630" class="w-full h-auto border-b border-sf-border" />
+
+<div class="p-6 lg:p-10">
+    <p class="font-mono text-xs uppercase tracking-[3px] text-sf-red-text">@Model.Format</p>
+    <h2 id="talk-modal-title" class="mt-3 font-display text-4xl md:text-5xl tracking-tight">@Model.Title</h2>
+    <p class="mt-2 text-lg text-gray-300">@Model.Subtitle</p>
+
+    <dl class="mt-6 grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+        <dt class="font-mono text-xs uppercase tracking-[2px] text-sf-muted pt-0.5">Format</dt>
+        <dd class="text-gray-200">@Model.Format</dd>
+        <dt class="font-mono text-xs uppercase tracking-[2px] text-sf-muted pt-0.5">Audience</dt>
+        <dd class="text-gray-200">@Model.Audience</dd>
+    </dl>
+
+    <div class="mt-8 space-y-4 text-gray-300 leading-relaxed">
+        @foreach (var paragraph in Model.FullDescription)
+        {
+            <p>@paragraph</p>
+        }
+    </div>
+
+    <h3 class="mt-8 font-mono text-xs uppercase tracking-[3px] text-sf-red-text">You will walk away with</h3>
+    <ul class="mt-4 space-y-3 text-gray-300 leading-relaxed list-disc pl-5 marker:text-sf-red-text">
+        @foreach (var takeaway in Model.Takeaways)
+        {
+            <li>@takeaway</li>
+        }
+    </ul>
+
+    <h3 class="mt-10 font-mono text-xs uppercase tracking-[3px] text-sf-red-text">Abstracts for your program</h3>
+    <div class="mt-4 space-y-4">
+        @foreach (var (label, text, id) in new[]
+        {
+            ("Short description", Model.ShortDescription, $"talk-{Model.Slug}-short"),
+            ("Longer description", Model.LongerDescription, $"talk-{Model.Slug}-longer"),
+        })
+        {
+            <div class="border border-sf-border rounded-sm bg-sf-black p-5">
+                <div class="flex items-center justify-between gap-4">
+                    <h4 class="font-mono text-xs uppercase tracking-[2px] text-gray-200">@label</h4>
+                    <button type="button" class="copy-btn inline-flex items-center gap-2 px-4 py-2 border border-sf-border hover:border-sf-red text-white text-xs font-semibold tracking-[2px] uppercase rounded-sm transition-colors" data-copy-target="@id" aria-label="Copy @label.ToLowerInvariant()">
+                        <span class="copy-btn-label">Copy</span>
+                    </button>
+                </div>
+                <p id="@id" class="mt-3 text-gray-300 leading-relaxed">@text</p>
+            </div>
+        }
+    </div>
+</div>
