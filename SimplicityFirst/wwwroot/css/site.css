@@ -241,8 +241,9 @@
     }
 }
 
-/* Anchor targets that site.js makes focusable (tabindex="-1") for the skip link. */
-[tabindex="-1"]:focus {
+/* Anchor targets that site.js makes focusable for the skip link and section links.
+   Scoped to elements site.js marks, so other tabindex="-1" components keep their focus ring. */
+[data-anchor-target]:focus {
     outline: none;
 }
 

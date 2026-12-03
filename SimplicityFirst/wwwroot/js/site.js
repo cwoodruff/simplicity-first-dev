@@ -95,8 +95,11 @@
         if (!target) return;
         e.preventDefault();
         target.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', block: 'start' });
+        // Only non-focusable targets get tabindex and the marker that hides their
+        // focus ring (site.css). Already-focusable targets keep their own ring.
         if (!target.matches('a[href], button, input, select, textarea, [tabindex]')) {
             target.setAttribute('tabindex', '-1');
+            target.setAttribute('data-anchor-target', '');
         }
         target.focus({ preventScroll: true });
         if (location.hash !== hash) history.pushState(null, '', hash);
@@ -181,8 +184,11 @@
         talkModal.addEventListener('click', (e) => {
             if (e.target === talkModal) talkModal.close();
         });
+        // Fires for Escape, the X button and backdrop clicks alike.
         talkModal.addEventListener('close', () => {
             document.getElementById('talk-modal-content').innerHTML = '';
+            const status = talkModal.querySelector('[data-copy-status]');
+            if (status) status.textContent = '';
         });
     }
 
