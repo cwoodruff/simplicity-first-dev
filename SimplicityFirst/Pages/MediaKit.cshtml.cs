@@ -32,9 +32,15 @@ public class MediaKitModel : PageModel
     // --- 2. Bios (third person) --------------------------------------
     public IReadOnlyList<Bio> Bios { get; } =
     [
-        new("50 words", "[TODO: 50-word bio]"),
-        new("100 words", "[TODO: 100-word bio]"),
-        new("200 words", "[TODO: 200-word bio]"),
+        new("50 words",
+            "Chris Woodruff, known as Woody, is the author of Software Architecture Made Simple (Apress, 2026) and the founder of Simplicity-First. He helps engineering leaders price architectural complexity before they agree to it. He is a Microsoft MVP and a .NET Foundation board member, and he lives in West Michigan."),
+        new("100 words",
+            "Chris Woodruff, known as Woody, is the author of Software Architecture Made Simple (Apress, 2026) and the founder of Simplicity-First, a consulting practice in West Michigan. His argument is short: complexity has a price, and the person who pays it is rarely the person who chose it. He works with CTOs and engineering directors to make that price visible while a different choice is still cheap. The book gives teams three filters: the 2 AM Test, the Half-Rule, and Primary Path First. Woody is a Microsoft MVP and a .NET Foundation board member. He speaks at NDC, VSLive, KCDC, and CodeMash."),
+        new("200 words",
+            "Chris Woodruff, known as Woody, is the author of Software Architecture Made Simple (Apress, 2026) and the founder of Simplicity-First, a consulting practice in West Michigan.\n\n" +
+            "The book started with the worst system he ever built. As a senior architect at a K-12 analytics company, he drew a reporting platform with eleven boxes on the diagram, and he could defend every one. It shipped three months late and over budget. He left shortly before it went live, and the outage came later, during fall enrollment count week, when school districts lock in the counts their funding depends on. Other people paid for his diagram. He has worked on that gap ever since.\n\n" +
+            "Today Woody helps CTOs and engineering leaders put a number on complexity before they approve it. His Total Cost of Architecture model covers five costs, from the cloud invoice to the roadmap work that never happens. His three filters (the 2 AM Test, the Half-Rule, and Primary Path First) give a team something to run in a design review.\n\n" +
+            "He is a Microsoft MVP and sits on the .NET Foundation board, and he served on the boards of INETA and PASS before that. He speaks at NDC, VSLive, KCDC, and CodeMash."),
     ];
 
     // --- 3. Headshots ------------------------------------------------
