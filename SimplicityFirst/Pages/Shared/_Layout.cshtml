@@ -3,18 +3,31 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Software Architecture Made Simple | Simplicity-First by Chris Woodruff</title>
-    <meta name="description" content="Software Architecture Made Simple: A 'Simplicity-First' Approach to Software in the Age of Complexity by Chris Woodruff (Apress, 2026). Out now in eBook and softcover." />
-    <meta property="og:title" content="Software Architecture Made Simple — Out Now from Apress" />
-    <meta property="og:description" content="Kill the Bloat. The Simplicity-First book for developers, architects, and tech leaders who want systems people can understand, change, and trust." />
-    <meta property="og:image" content="https://simplicity-first.dev/images/book-cover.jpg" />
-    <meta property="og:type" content="book" />
-    <meta property="book:isbn" content="9798868827761" />
-    <meta property="book:release_date" content="2026-10-29" />
-    <meta property="og:url" content="https://simplicity-first.dev/" />
+    @{
+        // Pages can override any of these through ViewData. Defaults keep the home page as it was.
+        var pageTitle = ViewData["Title"] as string ?? "Software Architecture Made Simple | Simplicity-First by Chris Woodruff";
+        var pageDescription = ViewData["Description"] as string ?? "Software Architecture Made Simple: A 'Simplicity-First' Approach to Software in the Age of Complexity by Chris Woodruff (Apress, 2026). Out now in eBook and softcover.";
+        var ogTitle = ViewData["OgTitle"] as string ?? (ViewData["Title"] as string ?? "Software Architecture Made Simple — Out Now from Apress");
+        var ogDescription = ViewData["OgDescription"] as string ?? (ViewData["Description"] as string ?? "Kill the Bloat. The Simplicity-First book for developers, architects, and tech leaders who want systems people can understand, change, and trust.");
+        var ogImage = ViewData["OgImage"] as string ?? "https://simplicity-first.dev/images/book-cover.jpg";
+        var ogType = ViewData["OgType"] as string ?? "book";
+        var ogUrl = ViewData["OgUrl"] as string ?? "https://simplicity-first.dev/";
+        var isBookPage = ogType == "book";
+    }
+    <title>@pageTitle</title>
+    <meta name="description" content="@pageDescription" />
+    <meta property="og:title" content="@ogTitle" />
+    <meta property="og:description" content="@ogDescription" />
+    <meta property="og:image" content="@ogImage" />
+    <meta property="og:type" content="@ogType" />
+    <meta property="og:url" content="@ogUrl" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="/images/simplicityfirst.png" />
 
+    @if (isBookPage)
+    {
+    <meta property="book:isbn" content="9798868827761" />
+    <meta property="book:release_date" content="2026-10-29" />
     <script type="application/ld+json">
     {
         "@@context": "https://schema.org",
@@ -33,6 +46,7 @@
         ]
     }
     </script>
+    }
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XQ086SCL5T"></script>
@@ -63,6 +77,8 @@
                         'sf-surface-light': '#222222',
                         'sf-red': '#E31B23',
                         'sf-red-dark': '#B8151B',
+                        // Lighter red for small text on dark surfaces (passes WCAG AA: ~6:1 on sf-black, ~5.4:1 on sf-surface)
+                        'sf-red-text': '#FF4D55',
                         'sf-muted': '#999999',
                         'sf-muted-dark': '#888888',
                         'sf-border': '#333333',

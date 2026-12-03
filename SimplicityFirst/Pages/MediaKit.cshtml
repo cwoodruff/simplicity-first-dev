@@ -1,0 +1,314 @@
+@page "/media-kit"
+@model SimplicityFirst.Pages.MediaKitModel
+@{
+    // Page copy lives in MediaKit.cshtml.cs. This file only renders it.
+    ViewData["Title"] = "Media Kit | Chris Woodruff | Simplicity-First";
+    ViewData["Description"] = "Media kit for Chris Woodruff: bios, headshots, talk topics, consulting, credentials, the book Software Architecture Made Simple, and interview questions.";
+    ViewData["OgTitle"] = "Chris Woodruff Media Kit";
+    ViewData["OgDescription"] = Model.Positioning;
+    ViewData["OgImage"] = "https://simplicity-first.dev/images/book-cover.jpg";
+    ViewData["OgType"] = "website";
+    ViewData["OgUrl"] = "https://simplicity-first.dev/media-kit";
+}
+
+<!-- ============================================================ -->
+<!-- NAVIGATION                                                    -->
+<!-- ============================================================ -->
+<nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 bg-sf-black/90 border-b border-sf-border backdrop-blur-md" aria-label="Primary navigation">
+    <div class="max-w-content mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-3 group">
+            <img src="/images/simplicityfirst.png" alt="Simplicity-First logo" width="40" height="40" class="w-10 h-10" />
+            <span class="font-display text-2xl tracking-wide text-white group-hover:text-sf-red transition-colors">Simplicity-First</span>
+        </a>
+        <div class="flex items-center gap-4 sm:gap-6">
+            <a href="/" class="text-sm font-medium text-sf-muted hover:text-white transition-colors">&larr; Back to Home</a>
+            <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-xs tracking-[2px] uppercase rounded-sm transition-colors">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<main id="main-content">
+
+    <!-- ============================================================ -->
+    <!-- 1. POSITIONING                                                -->
+    <!-- ============================================================ -->
+    <section id="positioning" class="hero-pattern relative pt-36 pb-20 lg:pt-44 lg:pb-24" aria-labelledby="media-kit-title">
+        <div class="max-w-content mx-auto px-6">
+            <p class="font-mono text-xs uppercase tracking-[4px] text-sf-red-text">For event organizers, podcast hosts, and press</p>
+            <h1 id="media-kit-title" class="mt-6 font-display text-6xl md:text-7xl lg:text-8xl tracking-tight leading-none">Media <span class="text-sf-red">Kit</span></h1>
+            <p class="mt-8 text-xl md:text-2xl text-gray-200 leading-relaxed max-w-3xl">@Model.Positioning</p>
+
+            <nav class="mt-10" aria-label="Media kit sections">
+                <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+                    <li><a href="#bios" class="text-sf-muted hover:text-white underline decoration-sf-border underline-offset-4">Bios</a></li>
+                    <li><a href="#headshots" class="text-sf-muted hover:text-white underline decoration-sf-border underline-offset-4">Headshots</a></li>
+                    <li><a href="#speaking" class="text-sf-muted hover:text-white underline decoration-sf-border underline-offset-4">Speaking</a></li>
+                    <li><a href="#work-with-me" class="text-sf-muted hover:text-white underline decoration-sf-border underline-offset-4">Work with me</a></li>
+                    <li><a href="#credentials" class="text-sf-muted hover:text-white underline decoration-sf-border underline-offset-4">Credentials</a></li>
+                    <li><a href="#book" class="text-sf-muted hover:text-white underline decoration-sf-border underline-offset-4">The book</a></li>
+                    <li><a href="#interview-questions" class="text-sf-muted hover:text-white underline decoration-sf-border underline-offset-4">Interview questions</a></li>
+                    <li><a href="#booklet" class="text-sf-muted hover:text-white underline decoration-sf-border underline-offset-4">Free booklet</a></li>
+                    <li><a href="#contact" class="text-sf-muted hover:text-white underline decoration-sf-border underline-offset-4">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 2. BIOS                                                       -->
+    <!-- ============================================================ -->
+    <section id="bios" class="py-20 lg:py-24 bg-sf-surface scroll-mt-20" aria-labelledby="bios-title">
+        <div class="max-w-content mx-auto px-6">
+            <div class="accent-line mb-6"></div>
+            <h2 id="bios-title" class="font-display text-5xl md:text-6xl tracking-tight">Bios</h2>
+            <p class="mt-4 text-sf-muted">Written in third person. Use whichever length fits.</p>
+
+            <div class="mt-10 space-y-6">
+                @for (var i = 0; i < Model.Bios.Count; i++)
+                {
+                    var bio = Model.Bios[i];
+                    var bioId = $"bio-{i}";
+                    <div class="border border-sf-border rounded-sm bg-sf-black p-6 lg:p-8">
+                        <div class="flex items-center justify-between gap-4">
+                            <h3 class="font-mono text-xs uppercase tracking-[3px] text-sf-red-text">@bio.Label</h3>
+                            <button type="button" class="copy-btn inline-flex items-center gap-2 px-4 py-2 border border-sf-border hover:border-sf-red text-white text-xs font-semibold tracking-[2px] uppercase rounded-sm transition-colors" data-copy-target="@bioId" aria-describedby="@(bioId)-label">
+                                <span class="copy-btn-label">Copy</span>
+                            </button>
+                        </div>
+                        <span id="@(bioId)-label" class="sr-only">@bio.Label bio</span>
+                        <p id="@bioId" class="mt-4 text-gray-300 leading-relaxed">@bio.Text</p>
+                    </div>
+                }
+            </div>
+            <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. HEADSHOTS                                                  -->
+    <!-- ============================================================ -->
+    <section id="headshots" class="py-20 lg:py-24 scroll-mt-20" aria-labelledby="headshots-title">
+        <div class="max-w-content mx-auto px-6">
+            <div class="accent-line mb-6"></div>
+            <h2 id="headshots-title" class="font-display text-5xl md:text-6xl tracking-tight">Headshots</h2>
+
+            <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl">
+                @foreach (var shot in Model.Headshots)
+                {
+                    <figure class="border border-sf-border rounded-sm bg-sf-surface p-4">
+                        <img src="@shot.PreviewSrc" alt="@shot.Alt" width="600" height="750" loading="lazy" class="w-full h-auto rounded-sm" />
+                        <figcaption class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                            <span class="text-sm text-sf-muted">@shot.Caption</span>
+                            <a href="@shot.DownloadHref" download class="inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-sf-red underline-offset-4 hover:text-sf-red-text">
+                                Download high-res
+                            </a>
+                        </figcaption>
+                    </figure>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. SPEAKING                                                   -->
+    <!-- ============================================================ -->
+    <section id="speaking" class="py-20 lg:py-24 bg-sf-surface scroll-mt-20" aria-labelledby="speaking-title">
+        <div class="max-w-content mx-auto px-6">
+            <div class="accent-line mb-6"></div>
+            <h2 id="speaking-title" class="font-display text-5xl md:text-6xl tracking-tight">Speaking</h2>
+
+            <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                @foreach (var talk in Model.Talks)
+                {
+                    <article class="border border-sf-border rounded-sm bg-sf-black p-6 lg:p-8">
+                        @if (talk.IsDraft)
+                        {
+                            <p class="font-mono text-xs uppercase tracking-[2px] text-yellow-300 mb-3">[DRAFT: confirm title and abstract]</p>
+                        }
+                        <h3 class="font-display text-3xl tracking-tight">@talk.Title</h3>
+                        <p class="mt-4 text-gray-300 leading-relaxed">@talk.Abstract</p>
+                        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Formats offered">
+                            @foreach (var format in talk.Formats)
+                            {
+                                <li class="font-mono text-xs uppercase tracking-[2px] text-gray-200 border border-sf-border rounded-sm px-3 py-1">@format</li>
+                            }
+                        </ul>
+                    </article>
+                }
+            </div>
+
+            <div class="mt-12 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 items-end">
+                <div>
+                    <h3 class="font-mono text-xs uppercase tracking-[3px] text-sf-red-text">Past stages</h3>
+                    <ul class="mt-4 space-y-2 text-gray-300">
+                        @foreach (var stage in Model.PastStages)
+                        {
+                            <li>@stage</li>
+                        }
+                    </ul>
+                </div>
+                <a href="@Model.SpeakingMailto" class="inline-flex items-center justify-center px-8 py-4 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
+                    Book me to speak &rarr;
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 5. WORK WITH ME                                               -->
+    <!-- ============================================================ -->
+    <section id="work-with-me" class="py-20 lg:py-24 scroll-mt-20" aria-labelledby="work-title">
+        <div class="max-w-content mx-auto px-6">
+            <div class="accent-line mb-6"></div>
+            <h2 id="work-title" class="font-display text-5xl md:text-6xl tracking-tight">Work with me</h2>
+
+            <div class="mt-10 border border-sf-border rounded-sm bg-sf-surface p-6 lg:p-8">
+                <p class="font-mono text-xs uppercase tracking-[3px] text-sf-red-text">Start here</p>
+                <h3 class="mt-3 font-display text-3xl md:text-4xl tracking-tight">Architecture Assessment</h3>
+                <p class="mt-4 text-gray-300 leading-relaxed max-w-3xl">@Model.AssessmentSummary</p>
+                <a href="/ArchAssessment" class="mt-6 inline-flex items-center justify-center px-6 py-3 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-xs tracking-[2px] uppercase transition-colors rounded-sm">
+                    See the Architecture Assessment &rarr;
+                </a>
+            </div>
+
+            <h3 class="mt-12 font-mono text-xs uppercase tracking-[3px] text-sf-muted">What follows the assessment</h3>
+            <ol class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+                @for (var i = 0; i < Model.NextSteps.Count; i++)
+                {
+                    var offer = Model.NextSteps[i];
+                    <li class="border border-sf-border rounded-sm p-6">
+                        <span class="font-display text-4xl text-sf-red leading-none" aria-hidden="true">0@(i + 1)</span>
+                        <h4 class="mt-4 font-display text-2xl tracking-tight">@offer.Name</h4>
+                        <p class="mt-3 text-gray-400 text-sm leading-relaxed">@offer.Summary</p>
+                    </li>
+                }
+            </ol>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 6. CREDENTIALS                                                -->
+    <!-- ============================================================ -->
+    <section id="credentials" class="py-20 lg:py-24 bg-sf-surface scroll-mt-20" aria-labelledby="credentials-title">
+        <div class="max-w-content mx-auto px-6">
+            <div class="accent-line mb-6"></div>
+            <h2 id="credentials-title" class="font-display text-5xl md:text-6xl tracking-tight">Credentials</h2>
+            <ul class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+                @foreach (var credential in Model.Credentials)
+                {
+                    <li class="border border-sf-border rounded-sm bg-sf-black p-6">
+                        <span class="diamond" aria-hidden="true"></span>
+                        <h3 class="mt-4 font-display text-3xl tracking-tight">@credential.Title</h3>
+                        <p class="mt-2 text-gray-300">@credential.Detail</p>
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 7. THE BOOK                                                   -->
+    <!-- ============================================================ -->
+    <section id="book" class="py-20 lg:py-24 scroll-mt-20" aria-labelledby="book-title">
+        <div class="max-w-content mx-auto px-6">
+            <div class="accent-line mb-6"></div>
+            <h2 id="book-title" class="font-display text-5xl md:text-6xl tracking-tight">The book</h2>
+
+            <div class="mt-10 grid grid-cols-1 md:grid-cols-[minmax(0,240px)_1fr] gap-10 items-start">
+                <div>
+                    <img src="@Model.BookCoverSrc" alt="Cover of @Model.BookTitle: @Model.BookSubtitle by Chris Woodruff, published by Apress" width="827" height="1181" loading="lazy" class="w-full max-w-[240px] h-auto rounded-sm border border-sf-border" />
+                    <a href="@Model.BookCoverDownload" download class="mt-4 inline-flex text-sm font-semibold text-white underline decoration-sf-red underline-offset-4 hover:text-sf-red-text">Download cover image</a>
+                </div>
+                <div>
+                    <h3 class="font-display text-4xl tracking-tight">@Model.BookTitle</h3>
+                    <p class="mt-2 text-gray-200">@Model.BookSubtitle</p>
+                    <p class="mt-6 text-gray-300 leading-relaxed max-w-3xl">@Model.BookDescription</p>
+                    <dl class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono max-w-md">
+                        @foreach (var isbn in Model.Isbns)
+                        {
+                            <div>
+                                <dt class="uppercase tracking-[2px] text-sf-muted">@isbn.Format ISBN</dt>
+                                <dd class="mt-1 text-gray-200">@isbn.Number</dd>
+                            </div>
+                        }
+                    </dl>
+                    <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                        <a href="@Model.AmazonUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
+                            Amazon &rarr;
+                        </a>
+                        <a href="@Model.ApressUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 border border-sf-border hover:border-sf-red text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
+                            Apress (Springer)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 8. INTERVIEW QUESTIONS                                        -->
+    <!-- ============================================================ -->
+    <section id="interview-questions" class="py-20 lg:py-24 bg-sf-surface scroll-mt-20" aria-labelledby="questions-title">
+        <div class="max-w-content mx-auto px-6">
+            <div class="accent-line mb-6"></div>
+            <h2 id="questions-title" class="font-display text-5xl md:text-6xl tracking-tight">Interview questions</h2>
+            <p class="mt-4 text-sf-muted">Suggested questions for podcast hosts and reporters.</p>
+            <ol class="mt-10 space-y-4 max-w-3xl">
+                @for (var i = 0; i < Model.InterviewQuestions.Count; i++)
+                {
+                    <li class="flex gap-4 text-gray-200 leading-relaxed">
+                        <span class="font-mono text-sm text-sf-red-text w-6 flex-shrink-0" aria-hidden="true">@((i + 1).ToString("00"))</span>
+                        <span>@Model.InterviewQuestions[i]</span>
+                    </li>
+                }
+            </ol>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 9. FREE BOOKLET                                               -->
+    <!-- ============================================================ -->
+    <section id="booklet" class="py-20 lg:py-24 scroll-mt-20" aria-labelledby="booklet-title">
+        <div class="max-w-content mx-auto px-6">
+            <div class="accent-line mb-6"></div>
+            <h2 id="booklet-title" class="font-display text-5xl md:text-6xl tracking-tight">Free booklet</h2>
+            <div class="mt-10 border border-sf-border rounded-sm bg-sf-surface p-6 lg:p-8 md:flex md:items-center md:justify-between gap-8">
+                <div>
+                    <h3 class="font-display text-3xl tracking-tight">@Model.BookletTitle</h3>
+                    <p class="mt-3 text-gray-300 leading-relaxed max-w-2xl">@Model.BookletDescription</p>
+                </div>
+                <a href="@Model.BookletHref" target="_blank" rel="noopener noreferrer" class="mt-6 md:mt-0 flex-shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5" aria-hidden="true">
+                        <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+                        <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+                    </svg>
+                    Download the PDF
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 10. CONTACT                                                   -->
+    <!-- ============================================================ -->
+    <section id="contact" class="py-20 lg:py-24 bg-sf-surface scroll-mt-20" aria-labelledby="contact-title">
+        <div class="max-w-content mx-auto px-6 text-center">
+            <div class="accent-line mx-auto mb-6"></div>
+            <h2 id="contact-title" class="font-display text-5xl md:text-6xl tracking-tight">Contact</h2>
+            <p class="mt-4 text-lg text-gray-300">Speaking, press, and consulting inquiries all go to one address.</p>
+            <a href="mailto:@Model.ContactEmail" class="mt-8 inline-block font-display text-3xl md:text-5xl tracking-wide text-white underline decoration-sf-red underline-offset-8 hover:text-sf-red-text transition-colors">@Model.ContactEmail</a>
+        </div>
+    </section>
+
+</main>
+
+<!-- ============================================================ -->
+<!-- FOOTER                                                        -->
+<!-- ============================================================ -->
+<footer class="border-t border-sf-border py-10 text-center" aria-label="Site footer">
+    <div class="max-w-content mx-auto px-6">
+        <p class="text-sm text-sf-muted tracking-wide">
+            &copy; 2026 <a href="/" class="text-gray-300 hover:text-white transition-colors">Woody Technology Studio LLC</a> &nbsp;&middot;&nbsp; <a href="/" class="text-gray-300 hover:text-white transition-colors">simplicity-first.dev</a> &nbsp;&middot;&nbsp; <a href="/media-kit" class="text-gray-300 hover:text-white transition-colors">Media Kit</a>
+        </p>
+    </div>
+</footer>
