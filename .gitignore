@@ -453,3 +453,6 @@ images/.DS_Store
 .squad/backend/
 .squad-workstream
 /SimplicityFirst/bin
+
+# Subscriber signups (personal data; written at runtime, never commit)
+SimplicityFirst/Data/subscribers.csv
