@@ -445,3 +445,10 @@ images/.DS_Store
 /SimplicityFirst/obj
 /SimplicityFirst/obj
 /SimplicityFirst/obj
+.squad/orchestration-log/
+.squad/log/
+.squad/decisions/inbox/
+.squad/sessions/
+.squad/.cache/
+.squad/backend/
+.squad-workstream
