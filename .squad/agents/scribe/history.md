@@ -70,3 +70,5 @@ Initial setup complete. Scribe protocol workflow validated end-to-end.
 - **Acceptance criteria:** Clear; no blockers; Trinity ready for immediate execution
 - **Key insight:** Four consecutive phases following same grouping pattern (Phases 1–4) demonstrates pattern durability and predictive value for velocity estimation
 
+
+### 2026-12-03 — Housekeeping: merged Phase 4 closeout into decisions.md (Phase 4 triage moved to Completed Phases), cleared stale Phase 3 inbox entries, archived June logs to `.squad/archive/2026-06-logs/`.

@@ -81,9 +81,31 @@ Phase 3 ("The Method in 60 Seconds") milestone is now **closed**. All 2 method-s
 
 **Next:** Phase 4 ("Flow & Conversion") is queued and ready for triage once Phase 3 PR #14 merges.
 
----
+### Decision: Phase 4 ("Flow and Conversion") Closeout
+- **Author:** Neo (Lead)
+- **Date:** 2026-12-03
+- **Status:** Completed
 
-## Active Decisions
+Phase 4 ("Flow and Conversion") milestone is now **closed**. Both flow issues (#10, #11) are resolved and closed.
+
+**Issues Closed:**
+| Issue | Title | Owner | Status |
+|-------|-------|-------|--------|
+| #10 | Resequence homepage narrative spine | Trinity | ✓ Closed (PR #16) |
+| #11 | Make content visible by default; treat scroll-reveal as enhancement | Trinity | ✓ Closed (PR #16) |
+
+**Outcome:** Trinity shipped both issues as a single coordinated pass in PR #16 ("feat: phase 4 flow and conversion pass"), branch `squad/10-phase4-flow-pass`, merged 2026-06-06T12:25:03Z (merge commit `9f61ae1`).
+
+**Redesign status:** The four-phase brand redesign (Phases 1–4) is complete. No redesign issues remain open. The Phase 4 Triage & Assignment entry has moved from Active Decisions to Completed Phases (below).
+
+**Since then (context, not Phase 4 scope):** Later work on `main` shifted focus beyond the redesign plan:
+- PR #17: centered the site on the published book
+- PR #18: book launch
+- PR #21: media kit page; front page reordered around speaking and consulting
+- PR #22: 50/100/200-word bios added to the media kit (merged 2026-12-03)
+- PR #23: detailed speaking topics with htmx modal added to the media kit (merged 2026-12-03)
+
+**Next:** No further redesign phases are queued. New work should be triaged against the current book/speaking/consulting focus, not the original four-phase plan.
 
 ### Decision: Phase 4 ("Flow and Conversion") Triage & Assignment
 - **Author:** Neo (Lead)
@@ -113,6 +135,10 @@ Both can start in parallel. #11 logically waits for #10 merge but can draft in p
 - **#11:** All sections visible by default; scroll-reveal as progressive enhancement; tested with JavaScript disabled; no empty bands in static renders; prefers-reduced-motion respected
 
 **Next:** Trinity picks up #10 immediately. Both available in parallel. Expect single coordinated PR on `squad/10-phase4-flow-pass` following pattern established by Phases 1–3.
+
+---
+
+## Active Decisions
 
 ### Decision: Phase 3 ("Method in 60 Seconds") Triage & Assignment
 - **Author:** Neo (Lead)
