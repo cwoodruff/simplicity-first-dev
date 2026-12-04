@@ -354,6 +354,28 @@ All four requirements are met:
 5. Confirmation of INETA, PASS and the MVP category.
 6. A decision on a business contact email.
 
+### Decision: Media Kit Hide Placeholders — APPROVE (fix/media-kit-hide-placeholders, uncommitted)
+- **Reviewer:** Tank (Tester). **Author:** Trinity.
+- **Date:** 2026-12-03
+- **Verdict:** APPROVE. Static review.
+- **References:** Tank, Trinity, fix/media-kit-hide-placeholders
+
+**Changes:**
+- PastStages and NextSteps are now empty lists; their types and the Offer record are kept (MediaKit.cshtml.cs:152,159).
+- The Past stages block (MediaKit.cshtml:162-173) and the "What follows the assessment" block (:199-213) are wrapped in `Count > 0` conditionals. When the lists have content, the markup inside is identical to HEAD.
+- No ids sat inside the hidden blocks, and every anchor still resolves (including Index.cshtml:72 → /media-kit#speaking).
+- No copy was invented.
+- `lg:col-start-2` was added to the "Book me to speak" button (:175). It is a needed, minimal layout fix.
+- `dotnet build` passes and the TODO grep is empty.
+
+**Effect:** this clears the two remaining ship blockers from the 32ddc77 re-review. The overall /media-kit release verdict becomes APPROVE once this lands. The medium and low items from the re-review stay open as non-blockers.
+
+**Still needed from Woody:** past stages with years, and the three offer descriptions. Both sections reappear automatically once these are filled in.
+
+**Update (2026-12-04):** Shipped as PR #34, merged to main at 8a24b9e.
+
+**Supersedes:** the /media-kit release verdict REJECT recorded in "Media Kit Re-review — REJECT (main 32ddc77)". The current /media-kit release verdict is APPROVE. Medium/low items from that re-review remain open as non-blockers.
+
 ### Decision: Gated Book Download — Contact Capture in SQLite
 - **Author:** Neo (Lead)
 - **Date:** 2026-06-04T19:11:30.363-04:00
