@@ -159,16 +159,20 @@
             </dialog>
 
             <div class="mt-12 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 items-end">
-                <div>
-                    <h3 class="font-mono text-xs uppercase tracking-[3px] text-sf-red-text">Past stages</h3>
-                    <ul class="mt-4 space-y-2 text-gray-300">
-                        @foreach (var stage in Model.PastStages)
-                        {
-                            <li>@stage</li>
-                        }
-                    </ul>
-                </div>
-                <a href="@Model.SpeakingMailto" class="inline-flex items-center justify-center px-8 py-4 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
+                @if (Model.PastStages.Count > 0)
+                {
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-[3px] text-sf-red-text">Past stages</h3>
+                        <ul class="mt-4 space-y-2 text-gray-300">
+                            @foreach (var stage in Model.PastStages)
+                            {
+                                <li>@stage</li>
+                            }
+                        </ul>
+                    </div>
+                }
+                @* lg:col-start-2 keeps the button in the right-hand auto column when Past stages is hidden. *@
+                <a href="@Model.SpeakingMailto" class="lg:col-start-2 inline-flex items-center justify-center px-8 py-4 bg-sf-red hover:bg-sf-red-dark text-white font-semibold text-sm tracking-wide uppercase transition-colors rounded-sm">
                     Book me to speak &rarr;
                 </a>
             </div>
@@ -192,18 +196,21 @@
                 </a>
             </div>
 
-            <h3 class="mt-12 font-mono text-xs uppercase tracking-[3px] text-sf-muted">What follows the assessment</h3>
-            <ol class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-                @for (var i = 0; i < Model.NextSteps.Count; i++)
-                {
-                    var offer = Model.NextSteps[i];
-                    <li class="border border-sf-border rounded-sm p-6">
-                        <span class="font-display text-4xl text-sf-red leading-none" aria-hidden="true">0@(i + 1)</span>
-                        <h4 class="mt-4 font-display text-2xl tracking-tight">@offer.Name</h4>
-                        <p class="mt-3 text-gray-400 text-sm leading-relaxed">@offer.Summary</p>
-                    </li>
-                }
-            </ol>
+            @if (Model.NextSteps.Count > 0)
+            {
+                <h3 class="mt-12 font-mono text-xs uppercase tracking-[3px] text-sf-muted">What follows the assessment</h3>
+                <ol class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    @for (var i = 0; i < Model.NextSteps.Count; i++)
+                    {
+                        var offer = Model.NextSteps[i];
+                        <li class="border border-sf-border rounded-sm p-6">
+                            <span class="font-display text-4xl text-sf-red leading-none" aria-hidden="true">0@(i + 1)</span>
+                            <h4 class="mt-4 font-display text-2xl tracking-tight">@offer.Name</h4>
+                            <p class="mt-3 text-gray-400 text-sm leading-relaxed">@offer.Summary</p>
+                        </li>
+                    }
+                </ol>
+            }
         </div>
     </section>
 

@@ -8,7 +8,8 @@ namespace SimplicityFirst.Pages;
 // All copy for /media-kit lives in this file. Edit the values below;
 // the page markup (MediaKit.cshtml) only renders them.
 //
-// Anything in [TODO: ...] is a placeholder waiting for real content.
+// PastStages and NextSteps are empty on purpose: an empty list hides
+// its section until real content is added.
 // ====================================================================
 
 public record Bio(string Label, string Text);
@@ -148,22 +149,14 @@ public class MediaKitModel : PageModel
             ]),
     ];
 
-    public IReadOnlyList<string> PastStages { get; } =
-    [
-        "[TODO: past stages, one entry per event]",
-    ];
+    public IReadOnlyList<string> PastStages { get; } = [];
 
     // --- 5. Work with me ---------------------------------------------
     // Assessment summary is taken from the existing /ArchAssessment page.
     public string AssessmentSummary =>
         "A fixed-scope review of a live system. It finds the bottlenecks, names the complexity, and leaves the team with a simpler path it can carry out. Pricing starts at $12,000 and is published on the assessment page. If the assessment does not surface at least five findings the team was not already aware of, there is no charge.";
 
-    public IReadOnlyList<Offer> NextSteps { get; } =
-    [
-        new("Complexity Audit", "[TODO: Complexity Audit description and scope]"),
-        new("Simplification Sprint", "[TODO: Simplification Sprint description and scope]"),
-        new("Advisory Retainer", "[TODO: Advisory Retainer description and scope]"),
-    ];
+    public IReadOnlyList<Offer> NextSteps { get; } = [];
 
     // --- 6. Credentials ----------------------------------------------
     public IReadOnlyList<Credential> Credentials { get; } =
